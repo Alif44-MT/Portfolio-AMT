@@ -22,20 +22,6 @@ A personal portfolio website built with React and Vite. It showcases my educatio
 - Lenis
 - three.js
 
-## Project Structure
-
-```
-src/
-├── components/   # Page sections (Hero, About, Projects, Skills, ...)
-├── assets/       # Images and animations
-├── data.js       # All text, projects, skills and social links
-├── index.css     # Base styles
-└── custom.css    # Theme and component styles
-```
-
-## Customization
-
-All content lives in `src/data.js`. Edit it to update the name, roles, projects, skills, experience, and links. Styles are in `src/index.css` and `src/custom.css`.
 
 ## Deployment
 
