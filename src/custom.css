@@ -1,0 +1,3597 @@
+/* ===========================
+   CUSTOM ADDITIONS
+   (original style ta index.css e ache, ekhane shudhu notun/fix gulo)
+=========================== */
+
+/* Anchor link click korle section navbar er niche hide hobe na */
+/* Nav click e section-ta thik screen-er upore theke shuru hobe; upor theke onno section dekhabe na */
+section[id] { scroll-margin-top: 0; }
+
+/* Text selection + keyboard focus */
+::selection { background: rgba(138, 155, 255, 0.4); color: #fff; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Achievements: sob card e year same jaygay thakbe ---------- */
+.achievement-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.achievement-card .ach-icon { margin: 0; }
+.achievement-card .btn-sm {
+  text-align: center;
+  line-height: 1.4;
+  max-width: 100%;
+  justify-content: center;
+}
+.achievement-card .ach-date {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 99px;
+  background: rgba(138, 155, 255, 0.12);
+  border: 1px solid rgba(138, 155, 255, 0.25);
+  margin-top: 2px;
+}
+
+/* ---------- Design section ---------- */
+.design { background: transparent; }
+
+.design-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.design-card {
+  width: min(100%, 420px);
+  background: rgba(8, 13, 27, 0.5);
+  border-radius: 18px;
+  border: 1px solid rgba(138, 155, 255, 0.15);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--trans), box-shadow var(--trans);
+}
+.design-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 40px rgba(138, 155, 255, 0.2);
+}
+
+.design-media {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+.design-media-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(17, 27, 53, 0.8), rgba(8, 13, 27, 0.9));
+  color: rgba(138, 155, 255, 0.45);
+  font-size: 3.5rem;
+}
+
+.design-body {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+.design-body h3 { font-size: 1.05rem; color: var(--white); }
+.design-body p  { font-size: 0.92rem; color: var(--text-muted); line-height: 1.65; }
+.design-body .project-tags { margin-bottom: 6px; }
+.design-body .btn-sm { align-self: flex-start; }
+
+/* ---------- Animated background (sob section er piche) ---------- */
+.bg-animated {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.2;
+  will-change: transform;
+}
+.blob-1 {
+  width: 520px; height: 520px;
+  background: #8a9bff;
+  top: -140px; left: -140px;
+  animation: drift1 24s ease-in-out infinite;
+}
+.blob-2 {
+  width: 600px; height: 600px;
+  background: #3a45b8;
+  bottom: -200px; right: -170px;
+  animation: drift2 30s ease-in-out infinite;
+}
+.blob-3 {
+  width: 380px; height: 380px;
+  background: #2b4a9e;
+  top: 40%; left: 55%;
+  opacity: 0.25;
+  animation: drift3 26s ease-in-out infinite;
+}
+
+/* Grid ekhon static (age background-position animate hoto, protiti frame e repaint hoto) */
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(138, 155, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(138, 155, 255, 0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+          mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+
+@keyframes drift1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(120px, 80px) scale(1.15); }
+}
+@keyframes drift2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(-140px, -90px) scale(1.1); }
+}
+@keyframes drift3 {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(-100px, 120px); }
+}
+
+/* Mobile e blur ektu kom, jate phone slow na hoy */
+@media (max-width: 640px) {
+  .blob { opacity: 0.3; }
+  .grid-overlay { background-size: 40px 40px; }
+}
+
+/* Jara motion kombaate chay, tader jonyo animation bondho */
+@media (prefers-reduced-motion: reduce) {
+  .blob { animation: none; }
+}
+
+/* ---------- About: animated avatar + floating tech icons ---------- */
+.avatar-stage {
+  position: relative;
+  width: 300px;
+  height: 320px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.avatar-media {
+  position: relative;
+  z-index: 2;
+  width: 270px;
+  height: 270px;
+  object-fit: contain;
+  /* Video er kalo background ke purple background er sathe mishiye dey */
+  mix-blend-mode: normal;
+  /* Kono edges kete na thaake, dhire dhire background e mishe jay */
+  -webkit-mask-image: radial-gradient(circle at center, #000 66%, transparent 80%);
+          mask-image: radial-gradient(circle at center, #000 66%, transparent 80%);
+  filter: drop-shadow(0 10px 30px rgba(138, 155, 255, 0.35));
+  animation: avatarFloat 5s ease-in-out infinite;
+}
+
+.avatar-glow {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  width: 260px;
+  height: 260px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(138, 155, 255, 0.4), transparent 70%);
+  filter: blur(18px);
+  z-index: 1;
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+
+.avatar-fallback {
+  position: relative;
+  z-index: 2;
+  font-size: 90px;
+  margin-bottom: 40px;
+}
+
+/* Upore ghurte thaka programming icon gulo */
+.float-icon {
+  position: absolute;
+  z-index: 3;
+  width: 48px;
+  height: 48px;
+  padding: 9px;
+  border-radius: 14px;
+  background: rgba(8, 13, 27, 0.65);
+  border: 1px solid rgba(138, 155, 255, 0.3);
+  box-shadow: 0 6px 22px rgba(138, 155, 255, 0.25);
+  object-fit: contain;
+  animation: bobIcon 4.5s ease-in-out infinite;
+}
+.float-icon-1 { top: 0;    left: 10px;  animation-duration: 4.2s; }
+.float-icon-2 { top: 18px; right: 6px;  animation-duration: 5s;   animation-delay: -1s; }
+.float-icon-3 { top: 40%;  left: -4px;  animation-duration: 4.8s; animation-delay: -2s; }
+.float-icon-4 { top: 46%;  right: -2px; animation-duration: 5.4s; animation-delay: -0.5s; }
+.float-icon-5 { top: -14px; left: 50%; transform: translateX(-50%); animation-duration: 4.6s; animation-delay: -3s; }
+
+@keyframes avatarFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+@keyframes bobIcon {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50%      { translate: 0 -12px; rotate: 6deg; }
+}
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.55; transform: translateX(-50%) scale(1); }
+  50%      { opacity: 0.9;  transform: translateX(-50%) scale(1.08); }
+}
+
+/* Mobile e avatar ektu choto */
+@media (max-width: 960px) {
+  .avatar-stage { width: 240px; height: 260px; margin: 0 auto; }
+  .avatar-media { width: 220px; height: 220px; }
+  .avatar-glow  { width: 200px; height: 200px; }
+  .float-icon   { width: 38px; height: 38px; padding: 7px; }
+  .float-icon-3, .float-icon-4 { display: none; }
+}
+
+/* Inline avatar SVG size */
+.avatar-svg { position: relative; z-index: 2; width: 280px; height: 280px; margin-bottom: 20px; }
+.avatar-svg svg { width: 100%; height: 100%; display: block; overflow: visible; }
+@media (max-width: 960px) {
+  .avatar-svg { width: 230px; height: 230px; margin-bottom: 10px; }
+}
+
+/* About avatar GIF */
+.avatar-gif {
+  position: relative;
+  z-index: 2;
+  width: 280px;
+  height: 280px;
+  object-fit: contain;
+  margin-bottom: 20px;
+}
+@media (max-width: 960px) {
+  .avatar-gif { width: 230px; height: 230px; margin-bottom: 10px; }
+}
+
+/* ===========================
+   HERO (reference layout: boro naam, photo samne, left text, right social)
+=========================== */
+.hx-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+}
+.hx-inner {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 680px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Upor-bam: badge + Hi */
+.hx-top {
+  position: absolute;
+  top: 11vh;
+  left: 4vw;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+.hx-dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+  flex-shrink: 0;
+}
+.hx-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(34, 197, 94, 0.6);
+  animation: hxDotPulse 2s ease-out infinite;
+}
+@keyframes hxDotPulse {
+  0%   { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.hx-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 99px;
+  background: rgba(17, 27, 53, 0.5);
+  border: 1px solid rgba(138, 155, 255, 0.25);
+  color: var(--accent-talha);
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+.hx-greet {
+  color: #c6cadd;
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+/* Boro naam: ALIF outline + MAHMUD TALHA solid */
+.hx-name-wrap {
+  position: absolute;
+  top: 17vh;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.hx-name-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.hx-greet {
+  margin: 0 0 6px;
+  letter-spacing: 0.02em;
+}
+.hx-name {
+  position: relative;
+  text-align: left;
+  margin: 0;
+  z-index: 1;
+  font-family: "Poppins", sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(2.6rem, 6.4vw, 6.6rem);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.hx-name-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px #8a9bff;
+}
+.hx-name-solid {
+  color: var(--accent-talha);
+}
+
+/* Bam-niche: role, paragraph, buttons */
+.hx-left {
+  position: absolute;
+  left: 4vw;
+  bottom: 20vh;
+  width: min(390px, 29vw);
+  z-index: 3;
+}
+.hx-role {
+  font-size: 1.12rem;
+  color: #e0e3f0;
+  margin: 0 0 10px;
+}
+.hx-typed { color: #8a9bff; font-weight: 600; }
+.hx-cursor { color: #8a9bff; margin-left: 2px; animation: hxBlink 1s steps(1) infinite; }
+.hx-text {
+  color: #b9b1c8;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  margin: 0 0 22px;
+}
+.hx-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.hx-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.hx-btn-primary {
+  background: linear-gradient(135deg, #8a9bff, #3a45b8);
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(138, 155, 255, 0.35);
+}
+.hx-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(138, 155, 255, 0.5); }
+.hx-btn-primary i { transition: transform 0.25s ease; }
+.hx-btn-primary:hover i { transform: translateX(4px); }
+.hx-btn-ghost {
+  background: rgba(8, 13, 27, 0.6);
+  color: #edf1fc;
+  border: 1px solid rgba(138, 155, 255, 0.25);
+}
+.hx-btn-ghost:hover { transform: translateY(-2px); background: rgba(17, 27, 53, 0.7); }
+
+/* Photo: naam-er samne, nicher dike */
+.hx-right {
+  position: absolute;
+  bottom: -6vh;
+  left: calc(50% - min(19vw, 260px));
+  width: min(38vw, 520px);
+  height: 80vh;
+  z-index: 2;
+  pointer-events: none;
+}
+.hx-photo {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  background: none;
+  animation: hxFloat 6s ease-in-out 2s infinite;
+}
+.hx-photo img {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  display: block;
+  filter: saturate(1.08) contrast(1.05) brightness(0.97) drop-shadow(0 18px 40px rgba(138, 155, 255, 0.35));
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+}
+.hx-deco {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(138, 155, 255, 0.3) 0%, rgba(75, 86, 214, 0.12) 45%, transparent 70%);
+  filter: blur(18px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Dan-niche: social, vertical pill (icon + naam) */
+.hx-social {
+  position: absolute;
+  right: 5vw;
+  bottom: 12vh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 3;
+}
+.hx-social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 200px;
+  padding: 11px 22px 11px 18px;
+  border-radius: 99px;
+  background: rgba(8, 13, 27, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+/* Icon: alada circle nei, shudhu white icon */
+.hx-social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  color: #ffffff;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+/* Hover: pura pill (icon + naam) purple */
+.hx-social-pill:hover {
+  background: linear-gradient(135deg, #8a9bff, #3a45b8);
+  border-color: transparent;
+  box-shadow: 0 10px 30px rgba(138, 155, 255, 0.35);
+}
+
+@keyframes hxFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+@keyframes hxBlink {
+  0%, 50%   { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Mobile: sob ekta column-e, static */
+@media (max-width: 900px) {
+  .hx-hero { min-height: auto; }
+  .hx-inner {
+    height: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 110px 6% 60px;
+  }
+  .hx-name-wrap { position: relative; top: auto; left: auto; right: auto; width: 100%; order: 1; }
+  .hx-name-block { width: 100%; align-items: center; }
+  .hx-greet { text-align: center; width: 100%; }
+  .hx-top, .hx-left, .hx-right, .hx-social {
+    position: relative;
+    inset: auto;
+    left: auto; right: auto; top: auto; bottom: auto;
+    width: 100%;
+  }
+  .hx-top { margin-bottom: 14px; }
+  .hx-name { font-size: clamp(2.2rem, 11vw, 3.4rem); white-space: normal; text-align: center; }
+  .hx-right { order: 2; height: 62vh; width: min(72vw, 300px); left: auto; margin: 0 auto; }
+  .hx-photo img { height: auto; width: 100%; }
+  .hx-left { order: 3; width: 100%; max-width: 480px; margin-top: 20px; }
+  .hx-social { order: 4; flex-direction: row; flex-wrap: wrap; justify-content: center; margin-top: 26px; }
+  .hx-social-pill { min-width: 0; padding: 6px 12px 6px 6px; font-size: 0.85rem; }
+  .hx-actions { justify-content: center; }
+  .hx-text { margin-left: auto; margin-right: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-photo, .hx-cursor { animation: none !important; }
+}
+
+/* ---------- Scroll down indicator (hero er niche) ---------- */
+.hx-scroll {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  z-index: 3;
+}
+.hx-scroll.is-hidden { pointer-events: none; }
+.hx-scroll:hover { color: #a6b3ff; }
+.hx-mouse {
+  width: 24px;
+  height: 38px;
+  border: 2px solid rgba(138, 155, 255, 0.7);
+  border-radius: 14px;
+  position: relative;
+}
+.hx-wheel {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 4px;
+  height: 8px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: #8a9bff;
+  animation: hxWheel 1.8s ease-in-out infinite;
+}
+@media (max-width: 900px) {
+  .hx-scroll { display: none; }
+}
+
+/* ---------- Section headings (professional look) ---------- */
+.sec-head {
+  text-align: center;
+  margin-bottom: 56px;
+}
+.sec-eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8a9bff;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.sec-title {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 800;
+  color: #fff;
+  position: relative;
+  padding-bottom: 18px;
+}
+.sec-title::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #8a9bff, #3a45b8);
+}
+
+/* ---------- Floating background shapes (cursor er sathe parallax) ---------- */
+.float-wrap {
+  position: absolute;
+  transform: translate(
+    calc(var(--mx, 0) * var(--depth, 1) * -50px),
+    calc(var(--my, 0) * var(--depth, 1) * -50px)
+  );
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.float-shape {
+  width: 100%;
+  height: 100%;
+  animation: fsFloat 26s ease-in-out infinite;
+}
+@keyframes fsFloat {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33%      { transform: translate(30px, -40px) rotate(8deg); }
+  66%      { transform: translate(-25px, 20px) rotate(-6deg); }
+}
+
+.fs-circle {
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(138, 155, 255, 0.28), rgba(75, 86, 214, 0.04) 70%);
+  border: 1px solid rgba(138, 155, 255, 0.15);
+}
+.fs-square {
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(138, 155, 255, 0.2), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(138, 155, 255, 0.18);
+}
+.fs-pill {
+  height: 42%;
+  margin-top: 29%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(138, 155, 255, 0.25), rgba(38, 18, 179, 0.14));
+  border: 1px solid rgba(138, 155, 255, 0.15);
+}
+.fs-ring {
+  border-radius: 50%;
+  border: 2px solid rgba(138, 155, 255, 0.22);
+  box-shadow: inset 0 0 30px rgba(138, 155, 255, 0.08);
+}
+
+@media (max-width: 640px) {
+  .float-wrap:nth-child(n+6) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-shape, .hx-wheel { animation: none !important; }
+  .float-wrap { transform: none !important; transition: none; }
+}
+
+/* Shape gulo text er piche thakle jeno lekha porha jay */
+.float-shape { opacity: 0.7; }
+
+/* =====================================================
+   BACKGROUND v2: deep black-purple base + wine red accent
+   ===================================================== */
+html {
+  background-color: #060D20;
+}
+body {
+  background: transparent;
+}
+
+.bg-animated {
+  background: #060D20;
+  contain: strict;
+}
+
+/* Soft colour blobs (purple + deep wine).
+   filter:blur() er jaygay radial-gradient: dekhte same, kintu onek halka (GPU te sosta) */
+.blob { opacity: 0.3; }
+.blob-1 { width: 760px; height: 760px; top: -260px; left: -260px;   background: radial-gradient(circle closest-side, #284ad9 0%, rgba(100, 116, 240,0.5) 40%, transparent 100%); }
+.blob-2 { width: 860px; height: 860px; bottom: -330px; right: -300px; background: radial-gradient(circle closest-side, #1d3495 0%, rgba(58, 69, 184,0.5) 40%, transparent 100%); }
+.blob-3 { width: 560px; height: 560px; top: 34%; left: 52%;           background: radial-gradient(circle closest-side, #170f5b 0%, rgba(17, 27, 53,0.5) 40%, transparent 100%); opacity: 0.4; }
+
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(169, 182, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(169, 182, 255, 0.05) 1px, transparent 1px);
+}
+
+/* Cursor er pashe soft purple spotlight */
+.bg-spot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 560px;
+  height: 560px;
+  margin: -280px 0 0 -280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(138, 155, 255, 0.2), rgba(70, 82, 200, 0.05) 45%, transparent 70%);
+  transform: translate3d(50vw, 50vh, 0); /* JS (Background.jsx) cursor er pichone set kore */
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* Perspective grid floor (video er moto) */
+.bg-floor {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: -6%;
+  height: 62%;
+  overflow: hidden;
+  transform: perspective(600px) rotateX(64deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to top, #000 15%, transparent 85%);
+          mask-image: linear-gradient(to top, #000 15%, transparent 85%);
+  opacity: 0.7;
+}
+.bg-floor::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -70px;
+  bottom: 0;
+  background-image:
+    linear-gradient(rgba(169, 182, 255, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(169, 182, 255, 0.2) 1px, transparent 1px);
+  background-size: 70px 70px;
+  will-change: transform;
+  animation: floorMove 6s linear infinite;
+}
+@keyframes floorMove {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, 70px, 0); }
+}
+
+/* Mobile e spotlight off */
+@media (max-width: 640px) {
+  .bg-spot { display: none; }
+}
+
+/* ---------- Scroll indicator: mouse + arrow + text, pura ta halka niche-upore bounce ---------- */
+.hx-scroll {
+  bottom: 40px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: max-content;
+  transform: none;
+  gap: 0;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.hx-scroll-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  will-change: transform;
+  animation: hxMouseBounce 2.2s ease-in-out infinite;
+}
+.hx-scroll .hx-mouse {
+  width: 28px;
+  height: 46px;
+  border: 2px solid #a9b6ff;
+  border-radius: 16px;
+}
+.hx-scroll .hx-wheel {
+  top: 9px;
+  width: 4px;
+  height: 9px;
+  margin-left: -2px;
+  background: #a9b6ff;
+  animation: hxWheel 1.5s ease-in-out infinite;
+}
+@keyframes hxWheel {
+  0%   { opacity: 0; transform: translateY(0); }
+  25%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(14px); }
+}
+.hx-chevron {
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid #a9b6ff;
+  border-bottom: 2px solid #a9b6ff;
+  transform: rotate(45deg);
+  margin-top: -2px;
+  animation: hxChevron 1.5s ease-in-out infinite;
+}
+@keyframes hxChevron {
+  0%   { opacity: 1;   transform: translateY(0)   rotate(45deg); }
+  100% { opacity: 0.15; transform: translateY(8px) rotate(45deg); }
+}
+.hx-scroll-text {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.78);
+}
+@keyframes hxMouseBounce {
+  0%, 100% { transform: translateY(-6px); }
+  50%      { transform: translateY(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-floor::before, .hx-scroll-inner, .hx-chevron { animation: none !important; }
+}
+
+/* =====================================================
+   3D TILT CARDS (TiltCard.jsx)
+   Transform ta framer-motion handle kore, tai CSS hover-transform ar
+   transform-transition off kora hoyeche (naile jhatka khabe).
+   ===================================================== */
+.tilt-card {
+  position: relative;
+  will-change: transform;
+  transform-style: flat;
+  backface-visibility: hidden;
+  transition: box-shadow 0.35s ease, border-color 0.35s ease !important;
+}
+.tilt-card:hover {
+  border-color: rgba(138, 155, 255, 0.4);
+}
+/* Glare: clip box er bhitore ekta soft gradient, shudhu transform/opacity animate hoy */
+.tilt-glare-clip {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+.tilt-glare {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, rgba(255, 255, 255, 0.14), transparent);
+  will-change: transform, opacity;
+}
+
+/* ===========================
+   ABOUT: desktop-e About upore uthe hero-r upor dhake (stacking reveal)
+   Hero screen-e stuck thake, About ti rounded corner niye uthe ashe.
+=========================== */
+.about-avatar .avatar-gif { width: 280px; height: 280px; }
+
+@media (min-width: 901px) {
+  .hx-stack-wrap { height: 200vh; position: relative; }
+  .hx-hero { position: sticky; top: 0; height: 100vh; z-index: 0; }
+  .about {
+    position: relative;
+    z-index: 2;
+    margin-top: -100vh;
+    min-height: 100vh;
+    border-radius: 0;
+    background: linear-gradient(180deg, #00082b 0%, #01040f 100%);
+    box-shadow: 0 -30px 80px rgba(0, 0, 0, 0.6);
+  }
+}
+
+@media (max-width: 960px) {
+  .about-avatar .avatar-gif { width: 230px; height: 230px; }
+}
+
+/* Desktop: nav click e prottek section puro screen niye dekhabe, porer section-er ongsho dhukbe na */
+@media (min-width: 901px) {
+  section[id]:not(#home) { min-height: 100vh; }
+}
+
+/* Scroll Down: sobsomoy infinite fade in / fade out */
+@keyframes hxFadeLoop {
+  0%   { opacity: 0; }
+  40%  { opacity: 1; }
+  60%  { opacity: 1; }
+  92%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+.hx-scroll-loop {
+  animation: hxFadeLoop 5s ease-in-out infinite;
+}
+
+
+/* ---------- Social pill: hover e NEONE-style pale-blue button effect ----------
+   Pill-er upore sheen (alo-r reshha) ghure jay, pura pill halka uthe, icon-o nore. */
+.hx-social-pill {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease,
+    box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hx-social-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.75) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+.hx-social-icon {
+  transition: transform 0.35s ease, color 0.35s ease;
+}
+.hx-social-pill:hover {
+  background: linear-gradient(135deg, #eef2ff 0%, #a9b6ff 100%);
+  border-color: rgba(219, 231, 255, 0.9);
+  color: #080d1b;
+  transform: translateY(-3px);
+  box-shadow: 0 0 0 1px rgba(158, 188, 255, 0.4), 0 12px 34px rgba(138, 155, 255, 0.55), 0 0 60px rgba(138, 155, 255, 0.25);
+}
+.hx-social-pill:hover::before {
+  transform: translateX(120%);
+}
+.hx-social-pill:hover .hx-social-icon {
+  color: #080d1b;
+  transform: scale(1.15) rotate(-6deg);
+}
+
+/* =========================================================
+   V2 polish: glass navbar, professional name, refined About card
+   ========================================================= */
+
+/* Navbar: full-width glass bar (scroll korle) + pill-o glass */
+.navbar.scrolled {
+  background: linear-gradient(180deg, rgba(8, 13, 27, 0.55) 0%, rgba(8, 13, 27, 0.25) 100%);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border-bottom: 1px solid rgba(170, 185, 255, 0.08);
+}
+.nav-links {
+  background: rgba(12, 22, 50, 0.35);
+  border: 1px solid rgba(170, 185, 255, 0.18);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+.nav-brand {
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.45));
+}
+
+/* Hero name: ek-i professional color (muted ice-blue) */
+.hx-name-solid {
+  color: #c5cff0;
+}
+.hx-name-outline {
+  -webkit-text-stroke: 1.5px #7383f0;
+}
+
+/* About card: deep navy glass, subtle border + highlight */
+.about-card {
+  background: linear-gradient(145deg, rgba(17, 27, 53, 0.86) 0%, rgba(5, 10, 28, 0.9) 60%, rgba(9, 18, 48, 0.88) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(160, 176, 235, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* Input placeholder: readable (card-er upor 6:1+) */
+input::placeholder,
+textarea::placeholder {
+  color: #8497c0;
+  opacity: 1;
+}
+
+/* ===========================
+   Midnight Indigo: keyboard focus (champagne ring, a11y floor)
+=========================== */
+:focus-visible {
+  outline: 2px solid var(--champagne);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ===========================================================
+   V3: third colour (logo-er crimson) — role text, CTA buttons
+   Welcome badge text = name colour
+   =========================================================== */
+:root {
+  --third: #af143c;        /* button fill (white text 5.7–7:1) */
+  --third-text: #f0708a;   /* text on navy (6.8:1) */
+}
+.hx-tag { color: #c5cff0; }
+.hx-typed { color: var(--third-text); font-weight: 600; }
+.hx-btn-primary {
+  background: linear-gradient(135deg, #c81a48, #af143c);
+  box-shadow: 0 10px 30px rgba(175, 20, 60, 0.35);
+}
+.hx-btn-primary:hover { box-shadow: 0 14px 36px rgba(175, 20, 60, 0.5); }
+.btn-send {
+  background: linear-gradient(135deg, #c81a48, #af143c);
+  box-shadow: 0 4px 18px rgba(175, 20, 60, 0.35);
+}
+.btn-send:hover { box-shadow: 0 8px 28px rgba(175, 20, 60, 0.5); }
+
+/* ===========================================================
+   V4: role line = name colour; scrolled navbar = floating glass
+   (full-width band + bottom line bad; logo + pill glass)
+   =========================================================== */
+.hx-role,
+.hx-role .hx-typed,
+.hx-typed {
+  color: #c5cff0;
+}
+
+.navbar.scrolled {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: none;
+  box-shadow: none;
+}
+.navbar.scrolled .nav-links {
+  background: linear-gradient(135deg, rgba(23, 35, 63, 0.58), rgba(8, 13, 27, 0.48));
+  border: 1px solid rgba(197, 207, 240, 0.16);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 40px rgba(0, 0, 0, 0.42);
+}
+/* Logo: same size + position, shudhu peechhone glass plate */
+.nav-brand {
+  isolation: isolate;
+}
+.navbar.scrolled .nav-brand::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  z-index: -1;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(23, 35, 63, 0.58), rgba(8, 13, 27, 0.48));
+  border: 1px solid rgba(197, 207, 240, 0.16);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 40px rgba(0, 0, 0, 0.42);
+}
+
+/* =========================================================
+   V5: dark / light switch (navbar-er dan paash)
+   Dark = default. Light = :root[data-theme="light"]
+   Palette: background #DCEBFF, surface #F4F8FF, text #0F1B3D
+   ========================================================= */
+.theme-switch {
+  position: absolute;
+  right: 4vw;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 99px;
+  background: rgba(12, 22, 50, 0.35);
+  border: 1px solid rgba(170, 185, 255, 0.22);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.theme-switch button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: transparent;
+  color: rgba(226, 232, 255, 0.7);
+  cursor: pointer;
+  transition: background var(--trans), color var(--trans), box-shadow var(--trans);
+}
+.theme-switch button svg { width: 19px; height: 19px; display: block; }
+.theme-switch button:hover { color: #ffffff; }
+.theme-switch button[aria-checked="true"] {
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(197, 207, 240, 0.3), rgba(138, 155, 255, 0.12));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.theme-switch button:focus-visible { outline: 2px solid var(--champagne); outline-offset: 2px; }
+
+/* ---------- Light tokens ---------- */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --accent-talha: #3145b0;
+  --bg-deep: #dcebff;
+  --bg-dark: #d3e4fc;
+  --bg-card: #f4f8ff;
+  --bg-card2: #eaf2ff;
+  --bg-raised: #f4f8ff;
+  --border: #b5c9ec;
+  --champagne: #8a6320;
+  --page-grad: linear-gradient(180deg, #dcebff 0%, #cddffa 100%);
+  --accent: #3145b0;
+  --accent2: #4b5fd6;
+  --btn-grad: linear-gradient(135deg, #4b5fd6, #3145b0);
+  --text: #0f1b3d;
+  --text-muted: #4b5b7f;
+  --white: #0f1b3d;
+  --card-bg: rgba(244, 248, 255, 0.96);
+  --card-border: rgba(49, 69, 176, 0.18);
+  background-color: #dcebff;
+}
+:root[data-theme="light"] body {
+  background: radial-gradient(ellipse 80% 55% at 50% 0%, #f4f8ff 0%, rgba(244, 248, 255, 0) 70%), linear-gradient(180deg, #dcebff 0%, #cddffa 100%);
+  background-attachment: fixed;
+}
+/* Dark 3D / glow layers light mode-e dekhay na */
+:root[data-theme="light"] .bg-animated,
+:root[data-theme="light"] .ripple-zone-bg,
+:root[data-theme="light"] .spline-bg,
+:root[data-theme="light"] .abd-glow { display: none; }
+:root[data-theme="light"] .dome-zone > .about { box-shadow: none; }
+:root[data-theme="light"] .about { background: transparent; }
+:root[data-theme="light"] .footer { background: #c6d9f7; }
+
+/* ---------- Navbar ---------- */
+:root[data-theme="light"] .navbar.scrolled {
+  background: linear-gradient(180deg, rgba(220, 235, 255, 0.7) 0%, rgba(220, 235, 255, 0.3) 100%);
+}
+:root[data-theme="light"] .nav-links,
+:root[data-theme="light"] .navbar.scrolled .nav-links {
+  background: linear-gradient(135deg, rgba(244, 248, 255, 0.88), rgba(234, 242, 255, 0.78));
+  border: 1px solid rgba(49, 69, 176, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 10px 30px rgba(49, 69, 176, 0.14);
+}
+:root[data-theme="light"] .nav-link:hover,
+:root[data-theme="light"] .nav-link.active {
+  color: #ffffff;
+  background: #3145b0;
+}
+:root[data-theme="light"] .nav-link:hover { background: rgba(49, 69, 176, 0.14); color: #0f1b3d; }
+:root[data-theme="light"] .nav-link.active { background: #3145b0; color: #ffffff; }
+:root[data-theme="light"] .theme-switch {
+  background: linear-gradient(135deg, rgba(244, 248, 255, 0.88), rgba(234, 242, 255, 0.78));
+  border: 1px solid rgba(49, 69, 176, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 10px 30px rgba(49, 69, 176, 0.14);
+}
+:root[data-theme="light"] .theme-switch button { color: #4b5b7f; }
+:root[data-theme="light"] .theme-switch button:hover { color: #0f1b3d; }
+:root[data-theme="light"] .theme-switch button[aria-checked="true"] {
+  color: #3145b0;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(49, 69, 176, 0.22);
+}
+:root[data-theme="light"] .navbar.scrolled .nav-brand::before {
+  background: linear-gradient(135deg, rgba(244, 248, 255, 0.88), rgba(234, 242, 255, 0.78));
+  border: 1px solid rgba(49, 69, 176, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 10px 30px rgba(49, 69, 176, 0.14);
+}
+
+/* ---------- Hero ---------- */
+:root[data-theme="light"] .hero-inner {
+  background: rgba(244, 248, 255, 0.6);
+  border: 1px solid rgba(49, 69, 176, 0.16);
+  box-shadow: 0 8px 40px rgba(49, 69, 176, 0.12);
+}
+:root[data-theme="light"] .hx-tag {
+  background: rgba(244, 248, 255, 0.8);
+  border: 1px solid rgba(49, 69, 176, 0.25);
+  color: #1b2a6b;
+}
+:root[data-theme="light"] .hx-greet { color: #4b5b7f; }
+:root[data-theme="light"] .hx-name-solid,
+:root[data-theme="light"] .hx-role,
+:root[data-theme="light"] .hx-role .hx-typed,
+:root[data-theme="light"] .hx-typed,
+:root[data-theme="light"] .hx-tag { color: #1b2a6b; }
+:root[data-theme="light"] .hx-name-outline { -webkit-text-stroke: 1.5px #3145b0; }
+:root[data-theme="light"] .hx-cursor { color: #3145b0; }
+:root[data-theme="light"] .hx-text { color: #4b5b7f; }
+:root[data-theme="light"] .hx-btn-ghost {
+  background: rgba(244, 248, 255, 0.85);
+  color: #0f1b3d;
+  border: 1px solid rgba(49, 69, 176, 0.3);
+}
+:root[data-theme="light"] .hx-btn-ghost:hover { background: #ffffff; }
+:root[data-theme="light"] .hx-deco {
+  background: radial-gradient(circle, rgba(49, 69, 176, 0.16) 0%, rgba(49, 69, 176, 0.05) 45%, transparent 70%);
+}
+:root[data-theme="light"] .float-icon {
+  background: rgba(244, 248, 255, 0.9);
+  border: 1px solid rgba(49, 69, 176, 0.25);
+  box-shadow: 0 6px 22px rgba(49, 69, 176, 0.16);
+}
+:root[data-theme="light"] .avatar-glow {
+  background: radial-gradient(circle, rgba(49, 69, 176, 0.18), transparent 70%);
+}
+:root[data-theme="light"] .img-decoration { background: rgba(49, 69, 176, 0.2); }
+
+/* Social side buttons: normal = light glass, cursor = indigo fill */
+:root[data-theme="light"] .hx-social-pill {
+  background: rgba(244, 248, 255, 0.88);
+  border: 1px solid rgba(49, 69, 176, 0.22);
+  color: #1b2a6b;
+  box-shadow: 0 4px 14px rgba(49, 69, 176, 0.1);
+}
+:root[data-theme="light"] .hx-social-icon { color: #1b2a6b; }
+:root[data-theme="light"] .hx-social-pill:hover {
+  background: linear-gradient(135deg, #4b5fd6, #3145b0);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 10px 28px rgba(49, 69, 176, 0.35);
+}
+:root[data-theme="light"] .hx-social-pill:hover .hx-social-icon { color: #ffffff; }
+
+/* Scroll cue */
+:root[data-theme="light"] .hx-scroll { color: rgba(15, 27, 61, 0.6); }
+:root[data-theme="light"] .hx-scroll-text { color: rgba(15, 27, 61, 0.75); }
+:root[data-theme="light"] .hx-scroll:hover { color: #3145b0; }
+:root[data-theme="light"] .hx-mouse,
+:root[data-theme="light"] .hx-scroll .hx-mouse { border: 2px solid #3145b0; }
+:root[data-theme="light"] .hx-wheel,
+:root[data-theme="light"] .hx-scroll .hx-wheel { background: #3145b0; }
+
+/* ---------- Section heads ---------- */
+:root[data-theme="light"] .sec-eyebrow { color: #3145b0; }
+:root[data-theme="light"] .sec-title { color: #0f1b3d; }
+:root[data-theme="light"] .sec-title::after { background: linear-gradient(90deg, #3145b0, #4b5fd6); }
+
+/* ---------- About ---------- */
+:root[data-theme="light"] .about-card {
+  background: linear-gradient(145deg, #f4f8ff 0%, #eaf2ff 100%);
+  border: 1px solid rgba(49, 69, 176, 0.16);
+  box-shadow: 0 10px 40px rgba(49, 69, 176, 0.12);
+}
+:root[data-theme="light"] .abd-word { -webkit-text-stroke: 1px rgba(49, 69, 176, 0.14); }
+
+/* ---------- Experience / Skills ---------- */
+:root[data-theme="light"] .exp-dot { border: 3px solid #dcebff; box-shadow: 0 0 12px rgba(49, 69, 176, 0.35); }
+:root[data-theme="light"] .exp-card {
+  background: rgba(244, 248, 255, 0.85);
+  border: 1px solid rgba(49, 69, 176, 0.16);
+}
+:root[data-theme="light"] .exp-card:hover { box-shadow: 0 8px 26px rgba(49, 69, 176, 0.14); }
+:root[data-theme="light"] .skills-icons-track::before { background: linear-gradient(to right, rgba(220, 235, 255, 0.95), transparent); }
+:root[data-theme="light"] .skills-icons-track::after { background: linear-gradient(to left, rgba(220, 235, 255, 0.95), transparent); }
+:root[data-theme="light"] .skill-box {
+  background: rgba(244, 248, 255, 0.95);
+  border: 1px solid rgba(49, 69, 176, 0.16);
+}
+:root[data-theme="light"] .skill-box:hover { box-shadow: 0 8px 26px rgba(49, 69, 176, 0.14); }
+:root[data-theme="light"] .skill-box-bg::before {
+  background: linear-gradient(90deg, rgba(220, 235, 255, 0.9) 0%, rgba(220, 235, 255, 0.4) 55%, rgba(220, 235, 255, 0.1) 100%);
+}
+:root[data-theme="light"] .skill-icon-item.tile-django,
+:root[data-theme="light"] .skill-icon-item.tile-github {
+  background: #ffffff;
+  border: 1px solid rgba(49, 69, 176, 0.2);
+  box-shadow: 0 6px 18px rgba(49, 69, 176, 0.12);
+}
+:root[data-theme="light"] .skill-icon-item.tile-github img { filter: none; }
+:root[data-theme="light"] .tech-panel,
+:root[data-theme="light"] .ring-panel {
+  background: rgba(244, 248, 255, 0.7);
+  border: 1px solid rgba(49, 69, 176, 0.16);
+}
+:root[data-theme="light"] .panel-title { color: #1b2a6b; }
+:root[data-theme="light"] .bar-head { color: #0f1b3d; }
+:root[data-theme="light"] .bar-val { color: #3145b0; }
+:root[data-theme="light"] .bar-track { background: rgba(49, 69, 176, 0.12); }
+:root[data-theme="light"] .ring-bg { stroke: rgba(49, 69, 176, 0.12); }
+:root[data-theme="light"] .ring-val { color: #0f1b3d; }
+:root[data-theme="light"] .ring-name { color: #4b5b7f; }
+:root[data-theme="light"] .fs-circle { background: radial-gradient(circle at 30% 30%, rgba(49, 69, 176, 0.18), rgba(49, 69, 176, 0.03) 70%); border: 1px solid rgba(49, 69, 176, 0.18); }
+:root[data-theme="light"] .fs-square { background: linear-gradient(135deg, rgba(49, 69, 176, 0.14), rgba(255, 255, 255, 0.5)); border: 1px solid rgba(49, 69, 176, 0.2); }
+:root[data-theme="light"] .fs-pill { background: linear-gradient(90deg, rgba(49, 69, 176, 0.16), rgba(255, 255, 255, 0.5)); border: 1px solid rgba(49, 69, 176, 0.18); }
+:root[data-theme="light"] .fs-ring { border: 2px solid rgba(49, 69, 176, 0.25); box-shadow: inset 0 0 30px rgba(49, 69, 176, 0.06); }
+
+/* ---------- Projects / Design ---------- */
+:root[data-theme="light"] .project-card,
+:root[data-theme="light"] .design-card {
+  background: rgba(244, 248, 255, 0.92);
+  border: 1px solid rgba(49, 69, 176, 0.16);
+}
+:root[data-theme="light"] .project-card:hover,
+:root[data-theme="light"] .design-card:hover { box-shadow: 0 10px 30px rgba(49, 69, 176, 0.16); }
+:root[data-theme="light"] .project-img-placeholder,
+:root[data-theme="light"] .design-media-placeholder {
+  background: linear-gradient(135deg, #eaf2ff, #d3e4fc);
+  color: rgba(49, 69, 176, 0.45);
+}
+:root[data-theme="light"] .project-icon { color: rgba(49, 69, 176, 0.4); }
+:root[data-theme="light"] .tag {
+  background: rgba(49, 69, 176, 0.09);
+  border: 1px solid rgba(49, 69, 176, 0.26);
+  color: #3145b0;
+}
+:root[data-theme="light"] .tag:hover { color: #0f1b3d; }
+:root[data-theme="light"] .btn-sm {
+  background: rgba(49, 69, 176, 0.08);
+  border: 1px solid rgba(49, 69, 176, 0.3);
+  color: #3145b0;
+}
+:root[data-theme="light"] .btn-live { background: rgba(49, 69, 176, 0.12); }
+
+/* ---------- Achievements ---------- */
+:root[data-theme="light"] .achievement-card {
+  background: rgba(244, 248, 255, 0.95);
+  border: 1px solid rgba(49, 69, 176, 0.16);
+}
+:root[data-theme="light"] .achievement-card:hover { box-shadow: 0 10px 30px rgba(49, 69, 176, 0.16); }
+:root[data-theme="light"] .achievement-card .ach-date {
+  background: rgba(49, 69, 176, 0.09);
+  border: 1px solid rgba(49, 69, 176, 0.22);
+  color: #3145b0;
+}
+
+/* ---------- Testimonials ---------- */
+:root[data-theme="light"] .testi-card {
+  background: linear-gradient(160deg, #f4f8ff 0%, #eaf2ff 100%);
+  border: 1px solid rgba(49, 69, 176, 0.16);
+  box-shadow: 0 14px 36px rgba(49, 69, 176, 0.12);
+}
+:root[data-theme="light"] .testi-card:hover {
+  border-color: rgba(49, 69, 176, 0.4);
+  box-shadow: 0 16px 40px rgba(49, 69, 176, 0.18);
+}
+:root[data-theme="light"] .testi-card.is-featured {
+  background: linear-gradient(160deg, #dbe6ff 0%, #c6d7fb 100%);
+  border-color: rgba(49, 69, 176, 0.35);
+}
+:root[data-theme="light"] .testi-avatar { border: 2px solid rgba(49, 69, 176, 0.25); box-shadow: 0 6px 18px rgba(49, 69, 176, 0.18); }
+:root[data-theme="light"] .testi-text { color: #2b3a63; }
+:root[data-theme="light"] .tilt-card:hover { border-color: rgba(49, 69, 176, 0.4); }
+
+/* ---------- Carousel ---------- */
+:root[data-theme="light"] .car-arrow { color: #3145b0; }
+:root[data-theme="light"] .car-arrow:hover { color: #4b5fd6; }
+:root[data-theme="light"] .car-dot { background: rgba(49, 69, 176, 0.25); }
+:root[data-theme="light"] .car-dot.is-active {
+  background: linear-gradient(90deg, #3145b0, #4b5fd6, #8aa0ff);
+  box-shadow: 0 0 12px rgba(49, 69, 176, 0.4);
+}
+
+/* ---------- Contact ---------- */
+:root[data-theme="light"] .contact-item,
+:root[data-theme="light"] .contact-form-box {
+  background: rgba(244, 248, 255, 0.9);
+  border: 1px solid rgba(49, 69, 176, 0.16);
+}
+:root[data-theme="light"] .contact-item:hover { box-shadow: 0 6px 20px rgba(49, 69, 176, 0.14); }
+:root[data-theme="light"] .form-group input,
+:root[data-theme="light"] .form-group textarea {
+  background: #ffffff;
+  border: 1px solid rgba(49, 69, 176, 0.25);
+  color: #0f1b3d;
+}
+:root[data-theme="light"] .form-group input:focus,
+:root[data-theme="light"] .form-group textarea:focus { box-shadow: 0 0 0 3px rgba(49, 69, 176, 0.15); }
+:root[data-theme="light"] input::placeholder,
+:root[data-theme="light"] textarea::placeholder { color: #5b6a90; }
+:root[data-theme="light"] .form-success { color: #0f7a3a; }
+
+/* ---------- Footer ---------- */
+:root[data-theme="light"] .footer-social a,
+:root[data-theme="light"] .footer-icons a {
+  background: rgba(49, 69, 176, 0.09);
+  border: 1px solid rgba(49, 69, 176, 0.22);
+  color: #1b2a6b;
+}
+:root[data-theme="light"] .footer-social a:hover,
+:root[data-theme="light"] .footer-icons a:hover { background: #3145b0; color: #ffffff; }
+
+/* =========================================================
+   V6: navbar + welcome pill colour, blue glow behind photo
+   Light: navy pill + ice-blue text. Dark: pale ash glass.
+   ========================================================= */
+
+/* ---------- Light: navy navbar + ice-blue content ---------- */
+:root[data-theme="light"] .nav-links,
+:root[data-theme="light"] .navbar.scrolled .nav-links {
+  background: linear-gradient(135deg, #1b2a6b 0%, #0f1b3d 100%);
+  border: 1px solid rgba(138, 155, 255, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 32px rgba(15, 27, 61, 0.35);
+}
+:root[data-theme="light"] .navbar.scrolled .nav-brand::before {
+  background: linear-gradient(135deg, #1b2a6b 0%, #0f1b3d 100%);
+  border: 1px solid rgba(138, 155, 255, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 32px rgba(15, 27, 61, 0.35);
+}
+:root[data-theme="light"] .nav-link { color: #d6e4ff; }
+:root[data-theme="light"] .nav-link:hover {
+  background: rgba(214, 228, 255, 0.14);
+  color: #ffffff;
+}
+:root[data-theme="light"] .nav-link.active {
+  background: #d6e4ff;
+  color: #0f1b3d;
+}
+:root[data-theme="light"] .theme-switch {
+  background: linear-gradient(135deg, #1b2a6b 0%, #0f1b3d 100%);
+  border: 1px solid rgba(138, 155, 255, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 32px rgba(15, 27, 61, 0.35);
+}
+:root[data-theme="light"] .theme-switch button { color: #a9bfe8; }
+:root[data-theme="light"] .theme-switch button:hover { color: #ffffff; }
+:root[data-theme="light"] .theme-switch button[aria-checked="true"] {
+  color: #0f1b3d;
+  background: #d6e4ff;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+}
+:root[data-theme="light"] .hx-tag {
+  background: linear-gradient(135deg, #1b2a6b 0%, #0f1b3d 100%);
+  border: 1px solid rgba(138, 155, 255, 0.35);
+  color: #d6e4ff;
+  box-shadow: 0 8px 22px rgba(15, 27, 61, 0.28);
+}
+
+/* Light: "Scroll Down" pale chip, dark blazer-er upore-o porha jay */
+:root[data-theme="light"] .hx-scroll-text {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 99px;
+  background: rgba(244, 248, 255, 0.92);
+  color: #0f1b3d;
+  font-weight: 600;
+}
+
+/* ---------- Dark: pale ash glass for navbar pill + welcome tag ---------- */
+:root:not([data-theme="light"]) .nav-links,
+:root[data-theme="dark"] .nav-links {
+  background: linear-gradient(135deg, rgba(203, 210, 226, 0.16), rgba(203, 210, 226, 0.07));
+  border: 1px solid rgba(203, 210, 226, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+:root:not([data-theme="light"]) .nav-link { color: #dbe4f7; }
+:root:not([data-theme="light"]) .nav-link:hover,
+:root:not([data-theme="light"]) .nav-link.active {
+  background: rgba(214, 224, 242, 0.2);
+  color: #ffffff;
+}
+:root:not([data-theme="light"]) .hx-tag {
+  background: linear-gradient(135deg, rgba(203, 210, 226, 0.18), rgba(203, 210, 226, 0.08));
+  border: 1px solid rgba(203, 210, 226, 0.3);
+  color: #e3e9f7;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 22px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Blue shadow behind the photo (both modes) ---------- */
+.hx-deco {
+  background: radial-gradient(circle, rgba(92, 128, 255, 0.4) 0%, rgba(60, 96, 235, 0.16) 42%, transparent 70%);
+  filter: blur(22px);
+}
+.hx-photo img {
+  filter: saturate(1.08) contrast(1.05) brightness(0.97)
+    drop-shadow(0 0 18px rgba(92, 128, 255, 0.4))
+    drop-shadow(0 18px 40px rgba(60, 96, 235, 0.35));
+}
+:root[data-theme="light"] .hx-deco {
+  background: radial-gradient(circle, rgba(70, 110, 255, 0.4) 0%, rgba(49, 69, 176, 0.14) 42%, transparent 70%);
+}
+:root[data-theme="light"] .hx-photo img {
+  filter: saturate(1.08) contrast(1.05) brightness(0.97)
+    drop-shadow(0 0 20px rgba(70, 110, 255, 0.5))
+    drop-shadow(0 18px 40px rgba(49, 69, 176, 0.35));
+}
+
+/* =========================================================
+   V7: light mode-e box-type items-e halka ash backdrop;
+   scrolled navbar-er light band remove (dark-er moto)
+   ========================================================= */
+:root[data-theme="light"] .navbar.scrolled {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: none;
+  box-shadow: none;
+}
+
+/* Hero-er box items: dark-er moto halka ash glass, light mode-e */
+:root[data-theme="light"] .hx-social-pill,
+:root[data-theme="light"] .hx-btn-ghost {
+  background: linear-gradient(135deg, rgba(176, 196, 232, 0.32), rgba(176, 196, 232, 0.16));
+  border: 1px solid rgba(49, 69, 176, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 4px 14px rgba(49, 69, 176, 0.08);
+}
+:root[data-theme="light"] .hx-btn-ghost { color: #0f1b3d; }
+:root[data-theme="light"] .hx-btn-ghost:hover {
+  background: linear-gradient(135deg, rgba(176, 196, 232, 0.45), rgba(176, 196, 232, 0.26));
+}
+
+/* =========================================================
+   V8: light mode-e graph-paper grid (background-er rong-er sathe),
+   Scroll Down chip + mouse icon white
+   ========================================================= */
+:root[data-theme="light"] .bg-animated {
+  background: transparent;
+  contain: layout paint;
+}
+:root[data-theme="light"] .bg-animated .blob,
+:root[data-theme="light"] .bg-animated .bg-spot,
+:root[data-theme="light"] .bg-animated .bg-floor { display: none; }
+:root[data-theme="light"] .bg-animated .grid-overlay {
+  display: block;
+  background-image:
+    linear-gradient(rgba(49, 69, 176, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(49, 69, 176, 0.1) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Scroll Down: white chip, white mouse */
+:root[data-theme="light"] .hx-scroll-text {
+  background: #ffffff;
+  color: #0f1b3d;
+}
+:root[data-theme="light"] .hx-mouse,
+:root[data-theme="light"] .hx-scroll .hx-mouse { border: 2px solid #ffffff; }
+:root[data-theme="light"] .hx-wheel,
+:root[data-theme="light"] .hx-scroll .hx-wheel { background: #ffffff; }
+:root[data-theme="light"] .bg-animated { display: block; }
+/* Light: background html-e (canvas-e) thakle grid (z -1) body-r upore-i dekha jay */
+:root[data-theme="light"] {
+  background: radial-gradient(ellipse 80% 55% at 50% 0%, #f4f8ff 0%, rgba(244, 248, 255, 0) 70%), linear-gradient(180deg, #dcebff 0%, #cddffa 100%) fixed;
+}
+:root[data-theme="light"] body { background: transparent; }
+
+/* =========================================================
+   V9: light mode-e blue tint. Upor theke niche ektu ektu blue,
+   navbar-er navy-r sathe mile jay. Card gulo halka glass (blue-r ektu dekha jay)
+   ========================================================= */
+:root[data-theme="light"] {
+  background:
+    radial-gradient(ellipse 70% 40% at 85% 100%, rgba(49, 69, 176, 0.22) 0%, rgba(49, 69, 176, 0) 70%),
+    radial-gradient(ellipse 80% 45% at 15% 0%, #f4f8ff 0%, rgba(244, 248, 255, 0) 70%),
+    linear-gradient(180deg, #dcebff 0%, #c3d9f8 40%, #a6c6f1 75%, #8fb3ea 100%);
+}
+:root[data-theme="light"] .footer { background: transparent; }
+
+/* Cards: ektu blue-r glass */
+:root[data-theme="light"] .about-card,
+:root[data-theme="light"] .testi-card,
+:root[data-theme="light"] .project-card,
+:root[data-theme="light"] .design-card,
+:root[data-theme="light"] .achievement-card,
+:root[data-theme="light"] .exp-card,
+:root[data-theme="light"] .skill-box,
+:root[data-theme="light"] .contact-item,
+:root[data-theme="light"] .contact-form-box,
+:root[data-theme="light"] .tech-panel,
+:root[data-theme="light"] .ring-panel {
+  background: linear-gradient(160deg, rgba(246, 250, 255, 0.92) 0%, rgba(228, 239, 255, 0.86) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+          backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 12px 36px rgba(15, 27, 61, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Section e blue-r halka rong navbar-er moto */
+:root[data-theme="light"] .sec-title { color: #0f1b3d; }
+/* Footer text blue background-er upore porhar moto dark navy */
+:root[data-theme="light"] .footer,
+:root[data-theme="light"] .footer p,
+:root[data-theme="light"] .footer span,
+:root[data-theme="light"] .footer a { color: #0f1b3d; }
+
+/* =========================================================
+   V10: light blue gradient shudhu first screen (hero)-e.
+   Baki page halka light thakbe.
+   ========================================================= */
+:root[data-theme="light"] {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 0%, #f4f8ff 0%, rgba(244, 248, 255, 0) 70%),
+    linear-gradient(180deg, #dcebff 0%, #cddffa 100%);
+}
+:root[data-theme="light"] .hx-hero {
+  background: linear-gradient(
+    180deg,
+    rgba(220, 235, 255, 0) 0%,
+    rgba(196, 218, 248, 0.45) 45%,
+    rgba(160, 192, 238, 0.75) 80%,
+    rgba(143, 179, 234, 0.9) 100%
+  );
+}
+
+/* =========================================================
+   V11: About section (light) — carved square tiles + site navy-blue,
+   card ice blue
+   ========================================================= */
+:root[data-theme="light"] .about {
+  background-color: #22348a;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0 1px, transparent 1px 100%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0 1px, transparent 1px 100%),
+    linear-gradient(0deg, rgba(8, 14, 44, 0.55) 0 2px, transparent 2px 100%),
+    linear-gradient(270deg, rgba(8, 14, 44, 0.45) 0 2px, transparent 2px 100%),
+    radial-gradient(ellipse 75% 65% at 50% 35%, #3f57c4 0%, #22348a 50%, #16226a 100%);
+  background-size: 96px 96px, 96px 96px, 96px 96px, 96px 96px, 100% 100%;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
+  box-shadow: none;
+}
+:root[data-theme="light"] .about .sec-eyebrow { color: #d6e4ff; }
+:root[data-theme="light"] .about .sec-title { color: #ffffff; }
+:root[data-theme="light"] .about .sec-title::after { background: linear-gradient(90deg, #d6e4ff, #8aa0ff); }
+:root[data-theme="light"] .about-card {
+  background: linear-gradient(160deg, #e6f2ff 0%, #d2e7ff 100%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 24px 60px rgba(8, 14, 44, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+}
+
+/* =========================================================
+   V12: light mode — navbar-er navy theme.
+   About: navy + halka grey grid, glassy ice-blue card.
+   Section cards: navy glass; chips/tags: ice blue.
+   Footer: navy (navbar), border nei, hover-e ice blue.
+   ========================================================= */
+
+/* ---------- About ---------- */
+:root[data-theme="light"] .about {
+  background-color: #1b2a6b;
+  background-image:
+    linear-gradient(180deg, rgba(190, 204, 235, 0.14) 0 1px, transparent 1px 100%),
+    linear-gradient(90deg, rgba(190, 204, 235, 0.11) 0 1px, transparent 1px 100%),
+    linear-gradient(0deg, rgba(190, 204, 235, 0.07) 0 1px, transparent 1px 100%),
+    linear-gradient(270deg, rgba(190, 204, 235, 0.07) 0 1px, transparent 1px 100%),
+    radial-gradient(ellipse 75% 65% at 50% 35%, #2b3f95 0%, #1b2a6b 50%, #0f1b3d 100%);
+  background-size: 96px 96px, 96px 96px, 96px 96px, 96px 96px, 100% 100%;
+}
+:root[data-theme="light"] .about-card {
+  background: linear-gradient(160deg, rgba(214, 233, 255, 0.5) 0%, rgba(214, 233, 255, 0.28) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 24px 60px rgba(8, 14, 44, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+          backdrop-filter: blur(18px) saturate(150%);
+}
+:root[data-theme="light"] .about-card p { color: #0f1b3d; }
+
+/* ---------- Section cards: navy glass ---------- */
+:root[data-theme="light"] :is(.exp-card, .skill-box, .tech-panel, .ring-panel, .project-card, .design-card, .achievement-card, .testi-card, .contact-item, .contact-form-box) {
+  background: linear-gradient(145deg, rgba(27, 42, 107, 0.94) 0%, rgba(15, 27, 61, 0.92) 100%);
+  border: 1px solid rgba(138, 155, 255, 0.25);
+  box-shadow: 0 16px 40px rgba(8, 14, 44, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+          backdrop-filter: blur(12px) saturate(140%);
+  color: #d6e4ff;
+}
+:root[data-theme="light"] .testi-card.is-featured {
+  background: linear-gradient(145deg, rgba(49, 69, 176, 0.96) 0%, rgba(27, 42, 107, 0.96) 100%);
+  border-color: rgba(214, 228, 255, 0.35);
+}
+:root[data-theme="light"] :is(.exp-card, .skill-box, .tech-panel, .ring-panel, .project-card, .design-card, .achievement-card, .testi-card, .contact-item, .contact-form-box) :is(h3, h4, h5) {
+  color: #ffffff;
+}
+:root[data-theme="light"] :is(.exp-card, .skill-box, .project-card, .design-card, .achievement-card, .testi-card) p {
+  color: #b8c9ee;
+}
+:root[data-theme="light"] .testi-text { color: #d6e4ff; }
+:root[data-theme="light"] .testi-role,
+:root[data-theme="light"] .exp-date { color: #a9c4f5; }
+:root[data-theme="light"] .testi-name { color: #ffffff; }
+:root[data-theme="light"] .testi-avatar { border: 2px solid rgba(214, 228, 255, 0.5); }
+:root[data-theme="light"] .skill-box-bg::before {
+  background: linear-gradient(90deg, rgba(27, 42, 107, 0.95) 0%, rgba(27, 42, 107, 0.5) 55%, rgba(27, 42, 107, 0.1) 100%);
+}
+:root[data-theme="light"] .project-img-placeholder,
+:root[data-theme="light"] .design-media-placeholder {
+  background: linear-gradient(135deg, rgba(49, 69, 176, 0.55), rgba(15, 27, 61, 0.8));
+  color: rgba(214, 228, 255, 0.55);
+}
+:root[data-theme="light"] .project-icon { color: rgba(214, 228, 255, 0.55); }
+
+/* Skill / ring / bar text */
+:root[data-theme="light"] .panel-title,
+:root[data-theme="light"] .bar-head,
+:root[data-theme="light"] .ring-val { color: #ffffff; }
+:root[data-theme="light"] .bar-name,
+:root[data-theme="light"] .ring-name { color: #b8c9ee; }
+:root[data-theme="light"] .bar-val { color: #d6e4ff; }
+:root[data-theme="light"] .bar-track { background: rgba(214, 228, 255, 0.16); }
+:root[data-theme="light"] .ring-bg { stroke: rgba(214, 228, 255, 0.16); }
+
+/* Achievement date chip */
+:root[data-theme="light"] .achievement-card .ach-date {
+  background: rgba(214, 228, 255, 0.14);
+  border: 1px solid rgba(214, 228, 255, 0.3);
+  color: #d6e4ff;
+}
+
+/* ---------- Chips / tags: ice blue ---------- */
+:root[data-theme="light"] .tag {
+  background: #d6e4ff;
+  color: #0f1b3d;
+  border: 1px solid #a9c4f5;
+}
+:root[data-theme="light"] .tag:hover {
+  background: #ffffff;
+  color: #1b2a6b;
+}
+:root[data-theme="light"] :is(.exp-card, .skill-box, .tech-panel, .ring-panel, .project-card, .design-card, .achievement-card, .testi-card, .contact-item, .contact-form-box) .btn-sm {
+  background: rgba(214, 228, 255, 0.12);
+  border: 1px solid rgba(214, 228, 255, 0.35);
+  color: #d6e4ff;
+}
+:root[data-theme="light"] :is(.exp-card, .skill-box, .tech-panel, .ring-panel, .project-card, .design-card, .achievement-card, .testi-card, .contact-item, .contact-form-box) .btn-sm:hover {
+  background: #d6e4ff;
+  color: #0f1b3d;
+}
+
+/* ---------- Contact ---------- */
+:root[data-theme="light"] .contact-item i { color: #8aa0ff; }
+:root[data-theme="light"] .contact-form-box h3 { color: #ffffff; }
+:root[data-theme="light"] .contact-form-box .form-group label { color: #d6e4ff; }
+:root[data-theme="light"] .form-group input,
+:root[data-theme="light"] .form-group textarea {
+  background: rgba(214, 228, 255, 0.96);
+  border: 1px solid rgba(138, 155, 255, 0.5);
+  color: #0f1b3d;
+}
+:root[data-theme="light"] .form-group input::placeholder,
+:root[data-theme="light"] .form-group textarea::placeholder { color: #4b5b7f; }
+:root[data-theme="light"] .form-success { color: #b8f5cc; }
+
+/* ---------- Footer: navbar-er navy, border nei ---------- */
+:root[data-theme="light"] .footer {
+  background: linear-gradient(135deg, #1b2a6b 0%, #0f1b3d 100%);
+  border-top: none;
+  color: #d6e4ff;
+}
+:root[data-theme="light"] .footer-copy { color: #a9bfe8; }
+:root[data-theme="light"] .footer-nav a { color: #a9bfe8; }
+:root[data-theme="light"] .footer-nav a:hover { color: #d6e4ff; }
+:root[data-theme="light"] .footer-social a,
+:root[data-theme="light"] .footer-icons a {
+  background: rgba(214, 228, 255, 0.1);
+  border: 1px solid rgba(214, 228, 255, 0.25);
+  color: #a9bfe8;
+}
+:root[data-theme="light"] .footer-social a:hover,
+:root[data-theme="light"] .footer-icons a:hover {
+  background: #d6e4ff;
+  border-color: #d6e4ff;
+  color: #0f1b3d;
+}
+:root[data-theme="light"] .footer .footer-copy { color: #a9bfe8; }
+/* index.css-er !important card background-o light mode-e navy kora */
+:root[data-theme="light"] section :is(.design-card, .project-card, .achievement-card) {
+  background: linear-gradient(145deg, rgba(27, 42, 107, 0.94) 0%, rgba(15, 27, 61, 0.92) 100%) !important;
+}
+/* About card: glassy ice blue (age-er steel-look theke sore) */
+:root[data-theme="light"] .about-card {
+  background: linear-gradient(160deg, rgba(232, 244, 255, 0.9) 0%, rgba(210, 231, 255, 0.84) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+/* =========================================================
+   V13: About — 2nd reference-er moto: flat deep navy background,
+   halka grey grid; card slate-navy, text ice blue
+   ========================================================= */
+:root[data-theme="light"] .about {
+  background-color: #111f40;
+  background-image:
+    linear-gradient(180deg, rgba(200, 212, 230, 0.07) 0 1px, transparent 1px 100%),
+    linear-gradient(90deg, rgba(200, 212, 230, 0.07) 0 1px, transparent 1px 100%);
+  background-size: 80px 80px, 80px 80px;
+}
+:root[data-theme="light"] .about-card {
+  background: linear-gradient(160deg, rgba(36, 58, 88, 0.96) 0%, rgba(30, 50, 78, 0.94) 100%);
+  border: 1px solid rgba(214, 228, 255, 0.12);
+  box-shadow: 0 24px 60px rgba(4, 8, 24, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+          backdrop-filter: blur(12px) saturate(130%);
+  color: #d6e4ff;
+}
+:root[data-theme="light"] .about-card p,
+:root[data-theme="light"] .about-card h3,
+:root[data-theme="light"] .about-card h4 { color: #d6e4ff; }
+
+/* =========================================================
+   V14
+   - Dark: photo shadow ice blue; Scroll Down text white
+   - Light: photo shadow #111F40; Scroll Down white text (no chip)
+   - Light: navbar pills, welcome tag, theme switch, all cards, footer = #111F40
+   - Light: blue haze only lower part, same on every page (fixed); About stays navy
+   - About grid: halka grey, shudhu kichhu jayga-y dekha jay
+   ========================================================= */
+
+/* ---------- Photo shadow ---------- */
+.hx-deco {
+  background: radial-gradient(circle, rgba(214, 228, 255, 0.34) 0%, rgba(214, 228, 255, 0.1) 42%, transparent 70%);
+}
+.hx-photo img {
+  filter: saturate(1.08) contrast(1.05) brightness(0.97)
+    drop-shadow(0 0 18px rgba(214, 228, 255, 0.45))
+    drop-shadow(0 18px 40px rgba(214, 228, 255, 0.28));
+}
+:root[data-theme="light"] .hx-deco {
+  background: radial-gradient(circle, rgba(17, 31, 64, 0.34) 0%, rgba(17, 31, 64, 0.12) 42%, transparent 70%);
+}
+:root[data-theme="light"] .hx-photo img {
+  filter: saturate(1.08) contrast(1.05) brightness(0.97)
+    drop-shadow(0 0 18px rgba(17, 31, 64, 0.45))
+    drop-shadow(0 18px 40px rgba(17, 31, 64, 0.3));
+}
+
+/* ---------- Scroll Down ---------- */
+:root:not([data-theme="light"]) .hx-scroll-text { color: #ffffff; }
+:root[data-theme="light"] .hx-scroll-text {
+  background: transparent;
+  color: #ffffff;
+  padding: 0;
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(17, 31, 64, 0.9), 0 1px 3px rgba(17, 31, 64, 0.9);
+}
+
+/* ---------- Navy #111F40 in light mode ---------- */
+:root[data-theme="light"] .nav-links,
+:root[data-theme="light"] .navbar.scrolled .nav-links,
+:root[data-theme="light"] .theme-switch,
+:root[data-theme="light"] .hx-tag,
+:root[data-theme="light"] .navbar.scrolled .nav-brand::before {
+  background: #111f40;
+}
+:root[data-theme="light"] :is(.exp-card, .skill-box, .tech-panel, .ring-panel, .project-card, .design-card, .achievement-card, .testi-card, .contact-item, .contact-form-box) {
+  background: linear-gradient(145deg, rgba(17, 31, 64, 0.97) 0%, rgba(17, 31, 64, 0.95) 100%);
+}
+:root[data-theme="light"] .testi-card.is-featured {
+  background: linear-gradient(145deg, rgba(17, 31, 64, 0.97) 0%, rgba(17, 31, 64, 0.95) 100%);
+  border-color: rgba(214, 228, 255, 0.3);
+}
+:root[data-theme="light"] section :is(.design-card, .project-card, .achievement-card) {
+  background: #111f40 !important;
+}
+:root[data-theme="light"] .footer {
+  background: #111f40;
+}
+
+/* ---------- Light blue haze: neeche-r dik-e-i, sob page-e same (fixed) ---------- */
+:root[data-theme="light"] {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, #f4f8ff 0%, rgba(244, 248, 255, 0) 70%),
+    linear-gradient(180deg, #e6f0ff 0%, #dcebff 44%, #c6dbf8 58%, #a9c8f1 76%, #8fb3ea 100%) fixed;
+}
+:root[data-theme="light"] .hx-hero { background: transparent; }
+
+/* ---------- About: flat #111F40 + grid jayga-jayga ---------- */
+:root[data-theme="light"] .about {
+  background: #111f40;
+  isolation: isolate;
+}
+:root[data-theme="light"] .about::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(180deg, rgba(200, 212, 230, 0.06) 0 1px, transparent 1px 100%),
+    linear-gradient(90deg, rgba(200, 212, 230, 0.06) 0 1px, transparent 1px 100%);
+  background-size: 80px 80px, 80px 80px;
+  -webkit-mask-image:
+    radial-gradient(ellipse 22% 30% at 16% 26%, #000 0%, transparent 100%),
+    radial-gradient(ellipse 20% 26% at 84% 34%, #000 0%, transparent 100%),
+    radial-gradient(ellipse 26% 32% at 52% 90%, #000 0%, transparent 100%);
+          mask-image:
+    radial-gradient(ellipse 22% 30% at 16% 26%, #000 0%, transparent 100%),
+    radial-gradient(ellipse 20% 26% at 84% 34%, #000 0%, transparent 100%),
+    radial-gradient(ellipse 26% 32% at 52% 90%, #000 0%, transparent 100%);
+}
+
+/* =========================================================
+   V15
+   - Dark: photo shadow age-er (v6) blue — ice blue ta bad
+   - Light: navbar pill + theme switch + scrolled logo plate = bold cobalt-navy #1C2F86
+   - Theme switch ektu chhoto (height komano)
+   ========================================================= */
+
+/* ---------- Dark: v6-er blue shadow feriye ana ---------- */
+.hx-deco {
+  background: radial-gradient(circle, rgba(92, 128, 255, 0.4) 0%, rgba(60, 96, 235, 0.16) 42%, transparent 70%);
+}
+.hx-photo img {
+  filter: saturate(1.08) contrast(1.05) brightness(0.97)
+    drop-shadow(0 0 18px rgba(92, 128, 255, 0.4))
+    drop-shadow(0 18px 40px rgba(60, 96, 235, 0.35));
+}
+
+/* ---------- Light: navbar bold cobalt-navy ---------- */
+:root[data-theme="light"] .nav-links,
+:root[data-theme="light"] .navbar.scrolled .nav-links,
+:root[data-theme="light"] .theme-switch,
+:root[data-theme="light"] .navbar.scrolled .nav-brand::before {
+  background: #1c2f86;
+  border: 1px solid rgba(160, 182, 255, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 30px rgba(28, 47, 134, 0.35);
+}
+:root[data-theme="light"] .theme-switch button { color: #a9c4f5; }
+:root[data-theme="light"] .theme-switch button[aria-checked="true"] {
+  background: #d6e4ff;
+  color: #1c2f86;
+}
+
+/* ---------- Theme switch: ektu chhoto ---------- */
+.theme-switch {
+  padding: 3px;
+  gap: 3px;
+}
+.theme-switch button {
+  width: 34px;
+  height: 34px;
+}
+.theme-switch button svg { width: 17px; height: 17px; }
+
+/* =========================================================
+   V16: navbar colour age-er moto (#111F40) — shudhu switch-er size thakbe.
+   Light photo shadow = navbar-er same #111F40, ektu clear.
+   ========================================================= */
+:root[data-theme="light"] .nav-links,
+:root[data-theme="light"] .navbar.scrolled .nav-links,
+:root[data-theme="light"] .theme-switch,
+:root[data-theme="light"] .navbar.scrolled .nav-brand::before {
+  background: #111f40;
+  border: 1px solid rgba(138, 155, 255, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 32px rgba(15, 27, 61, 0.35);
+}
+:root[data-theme="light"] .theme-switch button { color: #a9bfe8; }
+:root[data-theme="light"] .theme-switch button[aria-checked="true"] {
+  background: #d6e4ff;
+  color: #111f40;
+}
+:root[data-theme="light"] .hx-photo img {
+  filter: saturate(1.08) contrast(1.05) brightness(0.97)
+    drop-shadow(0 0 18px rgba(17, 31, 64, 0.55))
+    drop-shadow(0 18px 40px rgba(17, 31, 64, 0.4));
+}
+
+/* =========================================================
+   V17
+   - Light: photo back shadow ektu deep
+   - Theme switch aro chhoto
+   - Experience: company line + certificate button
+   - Projects / Achievements: image slot (demo SVG, pore replace)
+   ========================================================= */
+
+/* ---------- Light photo shadow: deep ---------- */
+:root[data-theme="light"] .hx-photo img {
+  filter: saturate(1.08) contrast(1.05) brightness(0.97)
+    drop-shadow(0 0 18px rgba(6, 12, 34, 0.7))
+    drop-shadow(0 18px 40px rgba(6, 12, 34, 0.5));
+}
+
+/* ---------- Theme switch aro chhoto ---------- */
+.theme-switch { padding: 2px; gap: 2px; }
+.theme-switch button { width: 30px; height: 30px; }
+.theme-switch button svg { width: 15px; height: 15px; }
+
+/* ---------- Experience: company + certificate ---------- */
+.exp-company {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #a9c4f5;
+  margin-top: 2px;
+}
+.exp-cert {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* ---------- Projects: image slot ---------- */
+.project-img-has { padding: 0; overflow: hidden; }
+.project-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------- Achievements: round image ---------- */
+.achievement-card .ach-icon {
+  width: 84px;
+  height: 84px;
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+  box-shadow: 0 6px 18px rgba(6, 12, 34, 0.35);
+}
+.ach-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+/* =========================================================
+   V18
+   - Navbar pill ar wrapper ektu chhoto
+   - Footer: email/whatsapp + nav + social ekta row-e (upore),
+     copyright neeche bam dike
+   ========================================================= */
+.navbar { padding: 10px 0; }
+.nav-links { padding: 5px 20px; }
+
+.footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.footer-row .footer-nav {
+  flex: 1;
+  justify-content: center;
+  margin: 0;
+}
+.footer-row .footer-icons {
+  justify-content: flex-start;
+  margin: 0;
+}
+.footer-bottom { text-align: left; }
+.footer-bottom .footer-copy { margin: 0; }
+
+@media (max-width: 900px) {
+  .footer-row { flex-direction: column; }
+  .footer-row .footer-icons { justify-content: center; }
+  .footer-bottom { text-align: center; }
+}
+
+/* =========================================================
+   V19 - footer taller; nav upore (top row, centre),
+   email/WhatsApp icon + copyright neeche (bottom row)
+   ========================================================= */
+.footer { padding: 60px 60px 52px; }
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-areas:
+    ".     nav    social"
+    "copy  icons  .";
+  align-items: center;
+  row-gap: 40px;
+  column-gap: 24px;
+}
+.footer-grid .footer-nav {
+  grid-area: nav;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin: 0;
+}
+.footer-grid .footer-social {
+  grid-area: social;
+  justify-self: end;
+  margin: 0;
+}
+.footer-grid .footer-icons {
+  grid-area: icons;
+  justify-self: center;
+  display: flex;
+  gap: 12px;
+  margin: 0;
+}
+.footer-grid .footer-copy {
+  grid-area: copy;
+  justify-self: start;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas: "nav" "social" "icons" "copy";
+    justify-items: center;
+    row-gap: 22px;
+  }
+  .footer-grid .footer-social,
+  .footer-grid .footer-copy { justify-self: center; }
+}
+
+/* =========================================================
+   V20 - footer bam kone logo (img, click/hover kichu hoy na)
+   ========================================================= */
+.footer-grid {
+  grid-template-areas:
+    "logo  nav    social"
+    "copy  icons  .";
+}
+.footer-grid .footer-logo {
+  grid-area: logo;
+  justify-self: start;
+  width: 64px;
+  height: 64px;
+  margin-left: 48px;
+  cursor: default;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-areas: "logo" "nav" "social" "icons" "copy";
+  }
+  .footer-grid .footer-logo { justify-self: center; margin-left: 0; }
+}
+
+/* =========================================================
+   V21 - carousel: arrow nei, card <=3 hole shob dekhay,
+   >3 hole horizontal slider (drag/swipe), middle card clear,
+   paasher card dim. Dark mode: dots ice blue, contact box opaque.
+   ========================================================= */
+.car-wrap, .skills-carousel {
+  --car-item-w: min(360px, 80vw);
+  display: block !important;
+  width: 100%;
+  max-width: var(--car-max, 900px);
+  margin: 0 auto;
+}
+
+/* 3 ba tar kom: static row, sob card middle-e, clear */
+.car-static {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  padding: 10px 4px;
+}
+.car-static .car-item {
+  flex: 0 1 var(--car-item-w);
+  min-width: 0;
+  display: flex;
+}
+.car-static .car-item > * { flex: 1; min-width: 0; }
+
+/* >3: horizontal slider, centre-focus */
+.car-slider {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 36px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 18px calc(50% - var(--car-item-w) / 2) 26px;
+  cursor: grab;
+  -webkit-overflow-scrolling: touch;
+}
+.car-slider::-webkit-scrollbar { display: none; }
+.car-slider.is-dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+.car-slider.is-dragging .car-item { pointer-events: none; }
+
+.car-slider .car-item {
+  flex: 0 0 var(--car-item-w);
+  width: var(--car-item-w);
+  scroll-snap-align: center;
+  display: flex;
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.6s ease;
+}
+.car-slider .car-item > * { flex: 1; min-width: 0; }
+.car-slider .car-item:not(.is-center) {
+  opacity: 0.5;
+  transform: scale(0.92);
+}
+:root:not([data-theme="light"]) .car-slider .car-item:not(.is-center) {
+  filter: brightness(0.72) saturate(0.85);
+}
+
+/* Dots: sudhu slider-e, ektu niche */
+.car-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* Mobile e card 1-ta kore */
+@media (max-width: 900px) {
+  .car-static { flex-direction: column; align-items: center; }
+  .car-static .car-item { flex: 0 0 var(--car-item-w); }
+}
+
+/* Dark mode: dots ice blue */
+:root:not([data-theme="light"]) .car-dot {
+  background: rgba(214, 228, 255, 0.28);
+}
+:root:not([data-theme="light"]) .car-dot.is-active {
+  background: linear-gradient(90deg, #a9c4ff, #d6e4ff, #eef4ff);
+  box-shadow: 0 0 14px rgba(214, 228, 255, 0.55);
+}
+
+/* Dark mode: contact box ar info item opaque, tara dekha jaay na */
+:root:not([data-theme="light"]) .contact-item,
+:root:not([data-theme="light"]) .contact-form-box {
+  background: rgba(10, 17, 38, 0.94);
+  -webkit-backdrop-filter: blur(14px);
+          backdrop-filter: blur(14px);
+  border-color: rgba(138, 155, 255, 0.22);
+}
+
+/* =========================================================
+   V22 - slider sob card page e (3+ card hole sob shomoy)
+   - full width track: paasher card kaato porbe na
+   - paasher card halka dim, dark e beshi kalo na
+   - Skills: puro width e drag / horizontal scroll
+   ========================================================= */
+.car-wrap.is-slider { max-width: none; width: 100%; }
+.car-slider {
+  padding: 26px calc(50% - var(--car-item-w) / 2) 56px;
+}
+.car-slider .car-item:not(.is-center) {
+  opacity: 0.7;
+  transform: scale(0.94);
+}
+:root:not([data-theme="light"]) .car-slider .car-item:not(.is-center) {
+  filter: none;
+}
+
+.skills-carousel {
+  max-width: none;
+  width: 100%;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+.skills-carousel .sk-slide > * {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* V22b - slider track viewport-er poro width e (card kete jaay na), dark e paasher card ektu bheshi sposhto */
+#projects, #design, #achievements, #testimonials { overflow-x: clip; }
+.car-wrap.is-slider {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+.car-slider .car-item:not(.is-center) { opacity: 0.72; }
+:root:not([data-theme="light"]) .car-slider .car-item:not(.is-center) { opacity: 0.84; }
+
+/* =========================================================
+   V23 - slider window ekbar 3-ta card dekhabe (4-ta card scroll korle ashbe)
+   - paasher card ektu beshi dim / shadow
+   ========================================================= */
+.car-wrap.is-slider {
+  width: 100%;
+  max-width: calc(3 * var(--car-item-w) + 2 * 36px + 24px);
+  margin-left: auto;
+  margin-right: auto;
+}
+.car-slider .car-item:not(.is-center) {
+  opacity: 0.66;
+  filter: brightness(0.9);
+  box-shadow: 0 10px 28px rgba(6, 12, 34, 0.28);
+}
+:root:not([data-theme="light"]) .car-slider .car-item:not(.is-center) {
+  opacity: 0.7;
+  filter: brightness(0.85);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* =========================================================
+   V24 - light mode e-o particle animation (About -> Contact zone)
+   - ripple layer light e dekhabe, background transparent (grid dekha jay)
+   - colour ParticleFlow.jsx theke light palette (indigo-navy)
+   ========================================================= */
+:root[data-theme="light"] .ripple-zone-bg {
+  display: block;
+  background: transparent;
+}
+
+/* =========================================================
+   V26 - light mode: niche-er blue ektu boshi colourful ar upore
+   uthano; fixed background tai sob section-e ekoi rong.
+   Dark mode untouched.
+   ========================================================= */
+:root[data-theme="light"] {
+  background:
+    radial-gradient(ellipse 90% 60% at 85% 100%, rgba(49, 69, 176, 0.3) 0%, rgba(49, 69, 176, 0) 65%),
+    radial-gradient(ellipse 70% 50% at 8% 88%, rgba(138, 160, 255, 0.38) 0%, rgba(138, 160, 255, 0) 70%),
+    radial-gradient(ellipse 80% 40% at 15% 0%, #f4f8ff 0%, rgba(244, 248, 255, 0) 70%),
+    linear-gradient(180deg, #dcebff 0%, #cbe0fb 30%, #b3d0f5 55%, #98bcec 80%, #7ea9e4 100%);
+  background-attachment: fixed;
+}
+
+/* =========================================================
+   V27 - Lenis smooth scroll + theme switch circle transition
+   ========================================================= */
+/* Lenis recommended base */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* View transition: default cross-fade bondho, clip-path reveal JS theke */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 0; }
+::view-transition-new(root) { z-index: 1; }
+
+/* =========================================================
+   V29 - Mobile (<=768px): menu bar navbar, flow layout hero
+   - navbar: logo | Menu bar (tap -> sob option dropdown) | theme switch
+   - hero: Welcome -> Alif / Mahmud Talha -> photo (naam-er upor overlap)
+           -> role/text -> 2 button (centre) -> social circle (centre)
+   ========================================================= */
+.nav-toggle { display: none; }
+
+@media (max-width: 768px) {
+  .navbar {
+    top: 0; left: 0; right: 0;
+    padding: 12px 16px;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .navbar .nav-brand {
+    position: static;
+    transform: none;
+    left: auto;
+    top: auto;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+  }
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    padding: 0 22px;
+    border-radius: 99px;
+    border: 1px solid rgba(138, 155, 255, 0.28);
+    background: rgba(17, 27, 53, 0.85);
+    color: #edf1fc;
+    font: 600 0.92rem/1 "Poppins", sans-serif;
+    cursor: pointer;
+    box-shadow: 0 10px 28px rgba(4, 8, 24, 0.35);
+  }
+  .nav-toggle i { font-size: 1rem; }
+  .navbar .nav-links { display: none; margin: 0; max-width: none; }
+  .navbar.menu-open .nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 16px;
+    right: 16px;
+    padding: 10px;
+    border-radius: 20px;
+    background: rgba(17, 27, 53, 0.96);
+    border: 1px solid rgba(138, 155, 255, 0.25);
+    box-shadow: 0 18px 40px rgba(4, 8, 24, 0.45);
+    max-height: 72vh;
+    overflow-y: auto;
+  }
+  .navbar.menu-open .nav-link {
+    display: block;
+    text-align: center;
+    padding: 13px 16px;
+    font-size: 1rem;
+    border-radius: 12px;
+  }
+  .navbar .theme-switch {
+    position: static;
+    transform: none;
+    top: auto;
+    right: auto;
+    flex-shrink: 0;
+  }
+
+  /* ---- Hero: flow layout ---- */
+  .hx-hero { min-height: 100vh; min-height: 100svh; }
+  .hx-inner {
+    height: auto;
+    min-height: 100svh;
+    max-width: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 104px 22px 64px;
+    text-align: center;
+  }
+
+  .hx-top {
+    order: 1;
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    max-width: 360px;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .hx-name-wrap {
+    order: 2;
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: 100%;
+    max-width: 360px;
+    justify-content: flex-start;
+    margin-top: 12px;
+    z-index: 1;
+  }
+  .hx-name-block { align-items: flex-start; text-align: left; }
+  .hx-greet { text-align: left; }
+  .hx-name {
+    text-align: left;
+    white-space: normal;
+    font-size: clamp(1.9rem, 9.4vw, 2.6rem);
+    line-height: 0.98;
+  }
+  .hx-name-outline,
+  .hx-name-solid { display: block; }
+
+  /* Photo: naam-er niche-er ongsho-ke halka cover korbe */
+  .hx-right {
+    order: 3;
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: min(84vw, 360px);
+    height: min(60vh, 460px);
+    margin: -40px auto -20px;
+    z-index: 2;
+  }
+
+  .hx-left {
+    order: 4;
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: 100%;
+    max-width: 360px;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .hx-role { font-size: 1.05rem; text-align: center; margin: 0 0 8px; }
+  .hx-text { text-align: center; font-size: 0.9rem; margin: 0 0 22px; }
+
+  .hx-actions {
+    justify-content: center;
+    width: 100%;
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+  .hx-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: center;
+    padding: 12px 10px;
+    font-size: 0.82rem;
+  }
+
+  .hx-social {
+    order: 5;
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 26px;
+  }
+  .hx-social-pill {
+    width: 48px;
+    height: 48px;
+    min-width: 0;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+  .hx-social-pill > span:last-child { display: none; }
+  .hx-social-icon { width: auto; }
+}
+
+/* =========================================================
+   V30 - Mobile (<=768px) compact pass
+   - navbar: logo ........ [menu icon] [switch]  (sobai right e)
+   - Hi / naam upore, photo Mahmud Talha line theke uthe
+   - button, social, text chhoto
+   ========================================================= */
+@media (max-width: 768px) {
+  .navbar { padding: 10px 14px; }
+  .navbar .nav-brand { width: 38px; height: 38px; }
+  .navbar .nav-brand img { width: 38px; height: 38px; }
+
+  .nav-toggle {
+    margin-left: auto;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 50%;
+    justify-content: center;
+    gap: 0;
+  }
+  .nav-toggle i { font-size: 0.95rem; }
+
+  .navbar .theme-switch {
+    height: 42px;
+    padding: 3px;
+    gap: 2px;
+    border-radius: 99px;
+  }
+  .navbar .theme-switch button {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+  }
+  .navbar .theme-switch svg { width: 16px; height: 16px; }
+
+  .hx-inner { padding: 84px 20px 36px; }
+
+  .hx-top { max-width: 340px; }
+  .hx-tag { padding: 6px 12px; font-size: 0.74rem; margin-bottom: 0; }
+
+  .hx-name-wrap { max-width: 340px; margin-top: 2px; }
+  .hx-greet { font-size: 0.92rem; margin: 0 0 0; }
+  .hx-name {
+    font-size: clamp(1.7rem, 8.6vw, 2.3rem);
+    line-height: 0.98;
+  }
+
+  /* Photo: Mahmud Talha line theke uthe, sheikhane thakbe */
+  .hx-right {
+    width: min(76vw, 310px);
+    height: min(50vh, 390px);
+    margin: -10px auto -6px;
+  }
+
+  .hx-left { max-width: 340px; }
+  .hx-role { font-size: 0.95rem; margin: 0 0 6px; }
+  .hx-text { font-size: 0.8rem; line-height: 1.55; margin: 0 0 14px; }
+
+  .hx-actions { gap: 8px; }
+  .hx-btn {
+    padding: 9px 10px;
+    font-size: 0.76rem;
+    gap: 6px;
+    border-radius: 10px;
+  }
+
+  .hx-social { gap: 12px; margin-top: 16px; }
+  .hx-social-pill { width: 40px; height: 40px; }
+  .hx-social-icon { font-size: 0.95rem; }
+}
+
+/* =========================================================
+   V31 - Mobile: horizontal scroll bondho, photo web-er moto
+   text-er peechone, button ar switch narrow screen e thik thake
+   ========================================================= */
+/* Page er poro width er bahire jaay na (blob / skill track er jonno) */
+html, body { overflow-x: clip; }
+.bg-animated { overflow: hidden; }
+
+@media (max-width: 768px) {
+  .hx-inner { padding: 84px 16px 32px; }
+
+  /* Photo: naam-er line theke uthe, niche text-er peechone */
+  .hx-right {
+    width: min(84vw, 340px);
+    height: min(64vh, 540px);
+    margin: -6px auto -15vh;
+  }
+  .hx-photo img {
+    -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 88%);
+            mask-image: linear-gradient(to bottom, #000 50%, transparent 88%);
+  }
+
+  .hx-left { width: 100%; max-width: 340px; }
+
+  /* Button: size moto, dorkar hole wrap */
+  .hx-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .hx-btn {
+    flex: 0 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    padding: 9px 12px;
+    font-size: 0.76rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .navbar { padding: 10px 12px; gap: 8px; }
+  .nav-toggle { width: 38px; height: 38px; }
+  .navbar .theme-switch { height: 38px; }
+  .navbar .theme-switch button { width: 32px; height: 32px; }
+  .hx-name { font-size: 1.6rem; }
+  .hx-text { font-size: 0.76rem; }
+}
+
+/* V32 - photo head naam-er line e; image-er upor-er faka space naam-er upore pore jay */
+@media (max-width: 768px) {
+  .hx-right {
+    --photo-h: min(64vh, 540px);
+    height: var(--photo-h);
+    margin: calc(var(--photo-h) * -0.24) auto -15vh;
+  }
+}
+
+/* V32b - chhoto phone (<=340px): photo ar ektu upore, naam-er line e */
+@media (max-width: 340px) {
+  .hx-right { margin: calc(var(--photo-h) * -0.3) auto -15vh; }
+}
+
+/* =========================================================
+   V33 - Mobile:
+   - hero social-er niche-i sesh (About shuru hobe)
+   - photo ektu beshi uthe naam-er oitu cover kore
+   - card slider: chhoto card, dui pashe card peeking (sob card page)
+   ========================================================= */
+@media (max-width: 768px) {
+  .hx-hero { min-height: auto; }
+  .hx-inner { min-height: 0; height: auto; padding-bottom: 32px; }
+  .hx-right { margin: calc(var(--photo-h) * -0.3) auto -15vh; }
+
+  /* Card slider: full width, chhoto card, side card dekha jay */
+  .car-wrap { --car-item-w: 66vw; }
+  .car-wrap.is-slider {
+    max-width: none;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+  .car-slider {
+    gap: 14px;
+    padding: 18px calc(50% - var(--car-item-w) / 2) 40px;
+  }
+}
+
+/* =========================================================
+   V34 - Mobile: carousel card-gulo chhoto (height komano)
+   ========================================================= */
+@media (max-width: 768px) {
+  .project-img-placeholder { height: 116px; }
+  .project-icon { font-size: 2.2rem; }
+  .project-info { padding: 14px 16px 16px; }
+  .project-info h3 { font-size: 0.95rem; margin-bottom: 6px; }
+  .project-info p { font-size: 0.8rem; line-height: 1.5; margin-bottom: 10px; }
+  .project-card .tag { font-size: 0.7rem; padding: 4px 9px; }
+  .project-card .project-tags { gap: 6px; margin-bottom: 10px; }
+
+  .design-media { height: 116px; }
+  .design-body { padding: 14px 16px 16px; gap: 8px; }
+  .design-body h3 { font-size: 0.95rem; }
+  .design-body p { font-size: 0.8rem; line-height: 1.5; }
+  .design-body .tag { font-size: 0.7rem; padding: 4px 9px; }
+
+  .achievement-card { padding: 16px 14px; }
+  .achievement-card .ach-icon { width: 52px; height: 52px; }
+  .achievement-card h3 { font-size: 0.92rem; }
+
+  .testi-card { padding: 16px; }
+}
+
+/* =========================================================
+   V38 - Light mode background: ektu gobhir, clean professional blue
+   - Bottom e blue ektu deep kora hoyeche, saturated glow kom
+   - Upore light ache (#f4f8ff), tai text/card er contrast thik thake
+   - Dark mode untouched
+   ========================================================= */
+:root[data-theme="light"] {
+  background:
+    radial-gradient(ellipse 90% 60% at 85% 100%, rgba(31, 52, 130, 0.16) 0%, rgba(31, 52, 130, 0) 65%),
+    radial-gradient(ellipse 70% 50% at 8% 88%, rgba(90, 116, 210, 0.18) 0%, rgba(90, 116, 210, 0) 70%),
+    radial-gradient(ellipse 80% 40% at 15% 0%, #f4f8ff 0%, rgba(244, 248, 255, 0) 70%),
+    linear-gradient(180deg, #dcebff 0%, #c4d8f5 30%, #a4bfe6 58%, #87a4d6 82%, #6e8cc4 100%);
+  background-attachment: fixed;
+}
+
+/* =========================================================
+   V39 - Testimonials: je card ta majhe (centre) ashe, sheta-i
+   highlight pabe (dark ar light dui mood e). Shudhu #testimonials er moddhe.
+   ========================================================= */
+#testimonials .testi-card {
+  transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+}
+#testimonials .car-item.is-center .testi-card {
+  background: linear-gradient(160deg, rgba(120, 135, 255, 0.55) 0%, rgba(58, 69, 184, 0.35) 100%);
+  border-color: rgba(160, 178, 255, 0.45);
+  box-shadow: 0 22px 50px rgba(58, 69, 184, 0.45), 0 0 34px rgba(100, 130, 255, 0.25);
+}
+:root[data-theme="light"] #testimonials .car-item.is-center .testi-card {
+  background: linear-gradient(160deg, rgba(49, 69, 176, 0.96) 0%, rgba(27, 42, 107, 0.96) 100%);
+  border-color: rgba(214, 228, 255, 0.35);
+  box-shadow: 0 22px 50px rgba(49, 69, 176, 0.35);
+}
+
+/* =========================================================
+   V40 - Hero photo: square/box shadow fix (desktop + mobile)
+   Karon: img-er upore mask-image ar drop-shadow ekshathe thakay,
+   mask img-er bounding box er baire glow kete dey, tai ekta
+   rectangle dekha jacchilo. Fix: drop-shadow ta wrapper (.hx-photo)
+   e sorano hoyeche, mask shudhu img e thakbe.
+   Onno kichu change nai.
+   ========================================================= */
+.hx-photo {
+  filter:
+    drop-shadow(0 0 18px rgba(92, 128, 255, 0.4))
+    drop-shadow(0 18px 40px rgba(60, 96, 235, 0.35));
+}
+.hx-photo img {
+  filter: saturate(1.08) contrast(1.05) brightness(0.97);
+}
+:root[data-theme="light"] .hx-photo {
+  filter:
+    drop-shadow(0 0 18px rgba(6, 12, 34, 0.7))
+    drop-shadow(0 18px 40px rgba(6, 12, 34, 0.5));
+}
+:root[data-theme="light"] .hx-photo img {
+  filter: saturate(1.08) contrast(1.05) brightness(0.97);
+}
+
+/* =========================================================
+   V41 - Mobile (<=768px) hero: photo glow kom, light mode-e text clear
+   - Dark: photo er blue glow chhoto, background ektu gobhir
+   - Light: photo shadow halka, text er niche light haze, text ghono
+   ========================================================= */
+@media (max-width: 768px) {
+  /* Dark */
+  .hx-deco { opacity: 0.55; width: 96%; filter: blur(14px); }
+  .hx-photo {
+    filter:
+      drop-shadow(0 0 6px rgba(92, 128, 255, 0.22))
+      drop-shadow(0 8px 14px rgba(60, 96, 235, 0.18));
+  }
+
+  /* Light */
+  :root[data-theme="light"] .hx-deco { opacity: 0.4; }
+  :root[data-theme="light"] .hx-photo {
+    filter:
+      drop-shadow(0 0 6px rgba(6, 12, 34, 0.28))
+      drop-shadow(0 8px 14px rgba(6, 12, 34, 0.2));
+  }
+  :root[data-theme="light"] .hx-left .hx-role,
+  :root[data-theme="light"] .hx-left .hx-role .hx-typed,
+  :root[data-theme="light"] .hx-left .hx-typed { color: #0f1b3d; text-shadow: 0 0 12px rgba(255, 255, 255, 0.9), 0 0 4px rgba(255, 255, 255, 0.8); }
+  :root[data-theme="light"] .hx-left .hx-text {
+    color: #0f1b3d;
+    font-weight: 500;
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.95), 0 0 4px rgba(255, 255, 255, 0.9);
+  }
+}
+
+/* =========================================================
+   V50 - Mobile (<=900px)
+   1) Hero sticky + About upore uthe ashe (desktop er moto curtain)
+   2) About card: avatar upore, text niche, left-aligned, clean
+   ========================================================= */
+@media (max-width: 900px) {
+  .hx-stack-wrap { height: 200svh; position: relative; }
+  .hx-hero {
+    position: sticky;
+    top: 0;
+    height: auto;
+    min-height: 100svh;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .dome-zone > .about {
+    position: relative;
+    z-index: 2;
+    margin-top: -100svh;
+    border-radius: 0;
+    background: linear-gradient(180deg, #00082b 0%, #01040f 100%);
+    box-shadow: 0 -30px 80px rgba(0, 0, 0, 0.6);
+  }
+  :root[data-theme="light"] .dome-zone > .about {
+    box-shadow: 0 -30px 80px rgba(0, 0, 0, 0.45);
+  }
+
+  .about-card {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: 18px;
+    padding: 22px 20px 26px;
+  }
+  .about-avatar {
+    order: -1;
+    align-self: center;
+    margin: 0;
+  }
+  .about-avatar .avatar-gif { width: 190px; height: 190px; }
+  .about-text { text-align: left; }
+  .about-text p {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    margin: 0 0 12px;
+    max-width: 60ch;
+    text-align: left;
+  }
+  .about-text p:last-child { margin-bottom: 0; }
+}
+
+/* =========================================================
+   V51 - Mobile (<=900px)
+   1) Skills: 2 card per row, equal height, chhoto padding/tag
+   2) Footer: logo -> email/WhatsApp icon -> nav -> social -> copy
+      (ager congested lagar karon: beshi gap + sob row ek sathe)
+   3) Logo click: href hash chhara (Navbar.jsx) - Lenis anchor override bondho
+   ========================================================= */
+@media (max-width: 900px) {
+  .skills-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: stretch;
+  }
+  .skills-grid .skill-box {
+    display: flex;
+    flex-direction: column;
+    padding: 16px 14px 18px;
+    height: 100%;
+    box-sizing: border-box;
+  }
+  .skills-grid .skill-box h3 {
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+  }
+  .skills-grid .skill-box-content { flex: 1; }
+  .skills-grid .skill-tags { gap: 6px; }
+  .skills-grid .skill-box .tag {
+    font-size: 0.72rem;
+    padding: 4px 9px;
+  }
+
+  .footer { padding: 40px 20px 36px; }
+  .footer-grid {
+    grid-template-areas: "logo" "icons" "nav" "social" "copy";
+    row-gap: 16px;
+  }
+  .footer-grid .footer-logo { margin-bottom: 0; }
+  .footer-grid .footer-icons { gap: 10px; }
+  .footer-grid .footer-nav { gap: 12px 20px; }
+  .footer-grid .footer-copy { font-size: 0.8rem; }
+}
+
+/* =========================================================
+   V52 - Mobile hero: page ta social icon-er niche porjonto (content height)
+   - Hero ar fixed 100svh nei, tai niche faka jaygay About ar aage ses hobe
+   - Sticky curtain ar scroll-space ekhon ::after spacer (100svh) diye hoy;
+     About margin-top:-100svh thakay About hero-er bottom theke uthbe
+   ========================================================= */
+@media (max-width: 900px) {
+  .hx-stack-wrap { height: auto; }
+  .hx-stack-wrap::after {
+    content: "";
+    display: block;
+    height: 100svh;
+  }
+  .hx-hero { height: auto; min-height: 0; }
+  .hx-inner {
+    height: auto;
+    min-height: 0;
+    padding-bottom: 44px;
+  }
+}
+
+/* =========================================================
+   V53 - Background: glass lines (dark + light) + light-mode bottom rise
+   1) .glass-lines: lomba glass pane line, grid-er 60px er guner upore
+      (240px = 4 grid cell) tai site-er grid-er sathe align kore.
+      Pane edge ek fali ujjol line + halka tint + ektu diagonal sheen.
+      Upor-niche mask kore fade, jate lomba-lomba line-er moto lage.
+   2) Light: nichher theke navy (#3145b0) rong upore uthe (bottom rise).
+   ========================================================= */
+.glass-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.045) 50%, transparent 62%),
+    linear-gradient(90deg, rgba(214, 228, 255, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(214, 228, 255, 0.05) 0%, rgba(214, 228, 255, 0.012) 60%, transparent 100%);
+  background-size: 100% 100%, 240px 100%, 240px 100%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
+}
+
+:root[data-theme="light"] .glass-lines {
+  background-image:
+    linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.4) 50%, transparent 62%),
+    linear-gradient(90deg, rgba(49, 69, 176, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.08) 60%, transparent 100%);
+}
+
+:root[data-theme="light"] .bg-animated::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60%;
+  background: linear-gradient(to top, rgba(49, 69, 176, 0.36) 0%, rgba(49, 69, 176, 0.16) 40%, rgba(49, 69, 176, 0) 100%);
+  pointer-events: none;
+}
+
+/* =========================================================
+   V54 - Background theke 60px grid shoray (dark + light dui mood)
+   Glass lines ar light-mode bottom rise thakbe.
+   ========================================================= */
+.grid-overlay { display: none; }
+
+/* =========================================================
+   V55 - Glass lines bad (dark + light dui mood-e)
+   - Light mode bottom rise: navbar-er cobalt navy (#1c2f86) diye,
+     ektu halka kore
+   ========================================================= */
+:root[data-theme="light"] .bg-animated::after {
+  background: linear-gradient(to top, rgba(28, 47, 134, 0.24) 0%, rgba(28, 47, 134, 0.1) 40%, rgba(28, 47, 134, 0) 100%);
+}
+
+/* =========================================================
+   V56 - About card: "Readme" heading upore, tag chip niche
+   (Design card er moto style). Dark + light + mobile.
+   ========================================================= */
+.about-card .about-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 14px;
+  letter-spacing: 0.01em;
+  /* View my work button-er same gradient (text-e) */
+  background: linear-gradient(135deg, #c81a48, #af143c);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+}
+.about-card .about-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0 0;
+}
+.about-card .about-tags .tag {
+  font-size: 0.78rem;
+  padding: 5px 12px;
+}
+
+@media (max-width: 900px) {
+  .about-card .about-title { font-size: 1.1rem; margin: 0 0 10px; }
+  .about-card .about-tags { gap: 8px; margin-top: 18px; }
+  .about-card .about-tags .tag { font-size: 0.72rem; padding: 4px 10px; }
+}
+
+/* V57 - light mode-e-o About Readme heading ta button-er gradient (text transparent, clip diye) */
+:root[data-theme="light"] .about-card .about-title {
+  color: transparent;
+  background: linear-gradient(135deg, #c81a48, #af143c);
+  -webkit-background-clip: text;
+          background-clip: text;
+}
+
+/* =========================================================
+   V58 - Readme heading-er niche ice blue (#D6E4FF) underline
+   Title inline-block, tai underline sudhu word-er width porjonto
+   ========================================================= */
+.about-card .about-title {
+  display: inline-block;
+  position: relative;
+  padding-bottom: 9px;
+}
+.about-card .about-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: #d6e4ff;
+}
+
+/* =========================================================
+   V65 - Light mood: hero-er niche (marked line porjonto) blue aro deep
+   Gradient ::after, z-index -1 (content-er niche)
+   ========================================================= */
+:root[data-theme="light"] .hx-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 26vh;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(28, 47, 134, 0) 0%, rgba(28, 47, 134, 0.22) 40%, rgba(28, 47, 134, 0.46) 100%);
+}
+
+/* =========================================================
+   V66 - Mobile light: niche-er deep blue marked line porjonto uthbe
+   (hero-er ~43% upor porjonto; desktop-er 26vh ei rule-e othora)
+   ========================================================= */
+@media (max-width: 900px) {
+  :root[data-theme="light"] .hx-hero::after {
+    height: 44%;
+    background: linear-gradient(to bottom, rgba(28, 47, 134, 0) 0%, rgba(28, 47, 134, 0.2) 35%, rgba(28, 47, 134, 0.5) 100%);
+  }
+}
+
+/* =========================================================
+   V67 - (1) Carousel dots: boro, crimson (View my work button-er gradient)
+          (2) Mobile: logo, menu button, theme switch - shobai 42px (same height)
+   ========================================================= */
+:root .car-dots { gap: 10px; }
+:root .car-dots .car-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 99px;
+  background: rgba(200, 26, 72, 0.5);
+}
+:root .car-dots .car-dot.is-active {
+  width: 30px;
+  background: linear-gradient(135deg, #c81a48, #af143c);
+  box-shadow: 0 0 12px rgba(200, 26, 72, 0.45);
+}
+
+@media (max-width: 900px) {
+  .navbar .nav-brand { width: 42px; height: 42px; }
+  .navbar .nav-brand img { width: 42px; height: 42px; }
+  .nav-toggle { width: 42px; height: 42px; }
+  .navbar .theme-switch { height: 42px; }
+}
+@media (max-width: 340px) {
+  .navbar .nav-brand { width: 38px; height: 38px; }
+  .navbar .nav-brand img { width: 38px; height: 38px; }
+  .nav-toggle { width: 38px; height: 38px; }
+  .navbar .theme-switch { height: 38px; }
+}
+
+/* =========================================================
+   V68 - (1) Carousel dots: red + purple + blue gradient (both mood)
+          active = full, baki = halka (opacity) -> visibility thik thakbe
+   (2) Mobile light: hero-er niche deep blue marked line porjonto uthbe
+   ========================================================= */
+:root .car-dots .car-dot {
+  background: linear-gradient(90deg, #e11d48, #7c3aed, #2563eb);
+  opacity: 0.55;
+  box-shadow: none;
+}
+:root .car-dots .car-dot.is-active {
+  width: 30px;
+  opacity: 1;
+  background: linear-gradient(90deg, #e11d48, #7c3aed, #2563eb);
+  box-shadow: 0 0 14px rgba(124, 58, 237, 0.5);
+}
+
+@media (max-width: 900px) {
+  :root[data-theme="light"] .hx-hero::after {
+    height: 46%;
+    background: linear-gradient(to bottom, rgba(28, 47, 134, 0) 0%, rgba(28, 47, 134, 0.12) 25%, rgba(28, 47, 134, 0.34) 60%, rgba(28, 47, 134, 0.55) 100%);
+  }
+}
+
+/* =========================================================
+   V69 - Carousel dots: ektu mota (14px), logo-er rong mix kore
+   (logo: purple -> crimson; sathe blue)
+   ========================================================= */
+:root .car-dots .car-dot {
+  width: 14px;
+  height: 14px;
+  background: linear-gradient(90deg, #6a2bd1, #c81a48, #3b5bdb);
+}
+:root .car-dots .car-dot.is-active {
+  width: 40px;
+  height: 14px;
+  background: linear-gradient(90deg, #6a2bd1, #c81a48, #3b5bdb);
+  box-shadow: 0 0 16px rgba(200, 26, 72, 0.4);
+}
+
+/* ===========================
+   V70
+   (1) Carousel dots: dark mood = white, light mood = wine red
+   (2) Light mood: every section eyebrow (.sec-eyebrow) = wine red
+   (3) Skills icon strip: edge boxes removed (mask fade, no solid overlay)
+   (4) Skills icon tiles in light mood: navy tile + white icon, clearly visible
+   =========================== */
+
+/* (1) Carousel dots, dark mood (white) */
+:root:not([data-theme="light"]) .car-dots .car-dot {
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow: none;
+}
+:root:not([data-theme="light"]) .car-dots .car-dot.is-active {
+  background: #ffffff;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
+}
+
+/* (1) Carousel dots, light mood (wine red) */
+:root[data-theme="light"] .car-dots .car-dot {
+  background: rgba(122, 26, 58, 0.35);
+  box-shadow: none;
+}
+:root[data-theme="light"] .car-dots .car-dot.is-active {
+  background: #7a1a3a;
+  box-shadow: 0 0 12px rgba(122, 26, 58, 0.35);
+}
+
+/* (2) Section eyebrow labels, light mood (wine red) */
+:root[data-theme="light"] .sec-eyebrow,
+:root[data-theme="light"] .about .sec-eyebrow {
+  color: #7a1a3a;
+}
+
+/* (3) Skills icon strip: no solid edge overlay; fade the track with a mask instead */
+.skills-icons-track::before,
+.skills-icons-track::after {
+  display: none;
+  content: none;
+}
+.skills-icons-track {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
+          mask-image: linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
+}
+:root[data-theme="light"] .skills-icons-track::before,
+:root[data-theme="light"] .skills-icons-track::after {
+  background: none;
+}
+
+/* (4) Skills tiles, light mood: navy tile, white icon */
+:root[data-theme="light"] .skill-icon-item.tile-django,
+:root[data-theme="light"] .skill-icon-item.tile-github {
+  background: #1c2f86;
+  border: 1px solid rgba(28, 47, 134, 0.5);
+  box-shadow: 0 6px 18px rgba(28, 47, 134, 0.28);
+}
+:root[data-theme="light"] .skill-icon-item.tile-django img,
+:root[data-theme="light"] .skill-icon-item.tile-github img {
+  filter: brightness(0) invert(1);
+}
+
+/* ===========================
+   V71
+   Light mood: eyebrow labels + carousel dots = navbar cobalt (#1c2f86)
+   =========================== */
+:root[data-theme="light"] .sec-eyebrow,
+:root[data-theme="light"] .about .sec-eyebrow {
+  color: #1c2f86;
+}
+:root[data-theme="light"] .car-dots .car-dot {
+  background: rgba(28, 47, 134, 0.35);
+  box-shadow: none;
+}
+:root[data-theme="light"] .car-dots .car-dot.is-active {
+  background: #1c2f86;
+  box-shadow: 0 0 12px rgba(28, 47, 134, 0.35);
+}
+
+/* ===========================
+   V72 - Swipe hint (slider carousel-er jonno)
+   Carousel screen-e ashle majhe haat-er swipe icon 3 bar blink kore chole jay.
+   Dark = ice blue, Light = navbar cobalt. Mobile-e o thake.
+   =========================== */
+.car-wrap.is-slider { position: relative; }
+
+.swipe-hint {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  animation: swipeHintFadeIn 0.4s ease both;
+  transition: opacity 0.4s ease;
+}
+.swipe-hint.is-out { opacity: 0; }
+
+.swipe-hint-badge {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(17, 27, 53, 0.72);
+  border: 1px solid rgba(214, 228, 255, 0.28);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #d6e4ff;
+  animation: swipeHintBlink 1.1s ease-in-out 3;
+}
+.swipe-hint-icon {
+  width: 42px;
+  height: 42px;
+  overflow: visible;
+}
+.swipe-hint-hand {
+  fill: currentColor;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: swipeHintMove 1.1s ease-in-out 3;
+}
+.swipe-hint-arrow,
+.swipe-hint-arrowhead {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes swipeHintFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes swipeHintBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@keyframes swipeHintMove {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  35% { transform: translateX(-12px) rotate(-6deg); }
+  70% { transform: translateX(5px) rotate(2deg); }
+}
+
+/* Light mood: navbar cobalt */
+:root[data-theme="light"] .swipe-hint-badge {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(28, 47, 134, 0.28);
+  box-shadow: 0 10px 28px rgba(28, 47, 134, 0.2);
+  color: #1c2f86;
+}
+
+/* Mobile: ektu chhoto */
+@media (max-width: 900px) {
+  .swipe-hint-badge { width: 60px; height: 60px; }
+  .swipe-hint-icon { width: 36px; height: 36px; }
+}
+
+/* Motion kombo chaile: shudhu fade, chalate hobe na */
+@media (prefers-reduced-motion: reduce) {
+  .swipe-hint-hand,
+  .swipe-hint-badge { animation: none !important; }
+}
+
+/* ===========================
+   V73 - Swipe hint: clearer hand icon (reference hand mask), 5 bar blink
+   =========================== */
+.swipe-hint-badge {
+  width: 76px;
+  height: 76px;
+  animation: swipeHintBlink 0.9s ease-in-out 5;
+}
+.swipe-hint-glyph {
+  display: block;
+  width: 44px;
+  height: 44px;
+  background: currentColor;
+  -webkit-mask: var(--swipe-hand) center / contain no-repeat;
+          mask: var(--swipe-hand) center / contain no-repeat;
+  animation: swipeHintMove 0.9s ease-in-out 5;
+}
+@media (max-width: 900px) {
+  .swipe-hint-badge { width: 64px; height: 64px; }
+  .swipe-hint-glyph { width: 38px; height: 38px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swipe-hint-glyph,
+  .swipe-hint-badge { animation: none !important; }
+}
+
+/* V73b: blink-er min opacity 0.6 (age 0.35 chhilo, icon hariye jachhilo) */
+@keyframes swipeHintBlinkSoft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+.swipe-hint-badge { animation-name: swipeHintBlinkSoft; }
+
+/* ===========================
+   V74 - Swipe hint: circle baad, hand icon + "Slide Left" label (hero "Scroll Down" er moto)
+   Skills carousel-o hint paabe
+   =========================== */
+.skills-carousel { position: relative; }
+
+.swipe-hint-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #d6e4ff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  animation: swipeHintBlinkSoft 0.9s ease-in-out 5;
+}
+.swipe-hint-glyph {
+  display: block;
+  width: 52px;
+  height: 52px;
+  background: currentColor;
+  -webkit-mask: var(--swipe-hand) center / contain no-repeat;
+          mask: var(--swipe-hand) center / contain no-repeat;
+  animation: swipeHintMove 0.9s ease-in-out 5;
+}
+.swipe-hint-text {
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+:root[data-theme="light"] .swipe-hint-inner {
+  color: #1c2f86;
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85);
+}
+
+@media (max-width: 900px) {
+  .swipe-hint-glyph { width: 44px; height: 44px; }
+  .swipe-hint-text { font-size: 0.8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swipe-hint-inner,
+  .swipe-hint-glyph { animation: none !important; }
+}
+
+/* V74b: hint-er pillar background - jekono background-e (navy card / light blue) porishkar pore */
+.swipe-hint-inner {
+  padding: 12px 18px 10px;
+  border-radius: 18px;
+  background: rgba(8, 13, 27, 0.72);
+  border: 1px solid rgba(214, 228, 255, 0.14);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  text-shadow: none;
+}
+:root[data-theme="light"] .swipe-hint-inner {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(28, 47, 134, 0.2);
+  box-shadow: 0 10px 26px rgba(28, 47, 134, 0.22);
+  text-shadow: none;
+}
+
+/* ===========================
+   V75 - Swipe hint: kono box / square background nai. Shudhu icon + label,
+   readability-r jonno glow (dark = dark glow, light = navy glow)
+   =========================== */
+.swipe-hint-inner {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #d6e4ff;
+  text-shadow: 0 0 3px rgba(0, 0, 0, 0.85), 0 0 14px rgba(0, 0, 0, 0.7);
+}
+.swipe-hint-glyph {
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 10px rgba(0, 0, 0, 0.55));
+}
+:root[data-theme="light"] .swipe-hint-inner {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: #ffffff;
+  text-shadow: 0 0 3px rgba(28, 47, 134, 0.95), 0 0 12px rgba(28, 47, 134, 0.75);
+}
+:root[data-theme="light"] .swipe-hint-glyph {
+  filter: drop-shadow(0 0 3px rgba(28, 47, 134, 0.95)) drop-shadow(0 0 10px rgba(28, 47, 134, 0.7));
+}
+
+/* ===========================
+   V76 - Swipe hint: round disc background (dark / light dui mood-e clear)
+   Disc-er bhitore haat icon. Label niche.
+   =========================== */
+.swipe-hint-disc {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #d6e4ff;
+  background: rgba(8, 13, 27, 0.86);
+  border: 1.5px solid rgba(214, 228, 255, 0.55);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+}
+.swipe-hint-glyph {
+  width: 40px;
+  height: 40px;
+  filter: none;
+}
+:root[data-theme="light"] .swipe-hint-disc {
+  color: #1c2f86;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1.5px solid #1c2f86;
+  box-shadow: 0 8px 22px rgba(28, 47, 134, 0.3);
+}
+:root[data-theme="light"] .swipe-hint-glyph {
+  filter: none;
+}
+.swipe-hint-inner { gap: 10px; }
+@media (max-width: 900px) {
+  .swipe-hint-disc { width: 64px; height: 64px; }
+  .swipe-hint-glyph { width: 34px; height: 34px; }
+}
+
+/* V76b: dark mood disc ektu solid + ring brighter (dark card-er upore clear) */
+.swipe-hint-disc {
+  background: rgba(6, 12, 28, 0.95);
+  border: 2px solid rgba(214, 228, 255, 0.8);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+.swipe-hint-glyph { background: #e6eeff; }
+:root[data-theme="light"] .swipe-hint-glyph { background: #1c2f86; }
+:root[data-theme="light"] .swipe-hint-disc { border: 2px solid #1c2f86; }
+
+/* ===========================
+   V77 - Mobile background: spotlight (bg-spot) ar cholachol glow ferat
+   Cursor nei mobile-e, tai CSS 'translate' property diye slow drift (JS-er transform-er sathe compose hoy, conflict nei)
+   =========================== */
+@media (max-width: 640px) {
+  .bg-spot {
+    display: block;
+    width: 420px;
+    height: 420px;
+    animation: bgSpotDrift 18s ease-in-out infinite;
+  }
+}
+@keyframes bgSpotDrift {
+  0%, 100% { translate: 0 0; }
+  33% { translate: 40px -60px; }
+  66% { translate: -50px 50px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bg-spot { animation: none !important; }
+}
+
+/* ===========================
+   V78 - "Slide Left" label ekhon round disc-er bhitore (hand-er niche).
+   Light/dark dui mood-e label clear; kono text-shadow/glow nai.
+   =========================== */
+.swipe-hint-inner { gap: 0; text-shadow: none; }
+.swipe-hint-disc {
+  width: 96px;
+  height: 96px;
+  flex-direction: column;
+  gap: 5px;
+  text-shadow: none;
+}
+.swipe-hint-glyph { width: 30px; height: 30px; }
+.swipe-hint-text {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  white-space: nowrap;
+  color: inherit;
+}
+:root[data-theme="light"] .swipe-hint-inner { color: inherit; text-shadow: none; }
+:root[data-theme="light"] .swipe-hint-disc { color: #1c2f86; }
+@media (max-width: 900px) {
+  .swipe-hint-disc { width: 84px; height: 84px; gap: 4px; }
+  .swipe-hint-glyph { width: 26px; height: 26px; }
+  .swipe-hint-text { font-size: 0.64rem; }
+}
+
+/* ===========================
+   V79 - Disc ekhon halka curve-er square (round na), ektu chhoto
+   =========================== */
+.swipe-hint-disc {
+  width: 80px;
+  height: 80px;
+  border-radius: 22px;
+  gap: 5px;
+}
+.swipe-hint-glyph { width: 28px; height: 28px; }
+.swipe-hint-text { font-size: 0.68rem; }
+@media (max-width: 900px) {
+  .swipe-hint-disc { width: 72px; height: 72px; border-radius: 20px; gap: 4px; }
+  .swipe-hint-glyph { width: 24px; height: 24px; }
+  .swipe-hint-text { font-size: 0.6rem; }
+}
+
+/* V80: mobile-e swipe hint shudhu Skills carousel-e (CardCarousel-er hint mobile-e off, JS-e kora hoyeche) */
+
+/* ===========================
+   V82
+   (1) Mobile light: hero bottom blue band top = marked line (~44% height), upor theke halka halka fade hoy
+   (2) Light mood: About section (dark card) er eyebrow "01 · WHO I AM" clear dekhate light accent
+   =========================== */
+@media (max-width: 900px) {
+  :root[data-theme="light"] .hx-hero::after {
+    height: 44%;
+    background: linear-gradient(
+      to bottom,
+      rgba(28, 47, 134, 0) 0%,
+      rgba(28, 47, 134, 0.04) 20%,
+      rgba(28, 47, 134, 0.12) 40%,
+      rgba(28, 47, 134, 0.24) 60%,
+      rgba(28, 47, 134, 0.4) 80%,
+      rgba(28, 47, 134, 0.55) 100%
+    );
+  }
+}
+:root[data-theme="light"] .about .sec-eyebrow {
+  color: #8a9bff;
+}
+
+/* ===========================
+   V83 - About developer illustration (transparent background)
+   Dark = original, Light = halka blue hoodie + white glass laptop
+   Glow blob bad (background transparent rakhte)
+   =========================== */
+.avatar-stage .avatar-glow,
+.avatar-glow { display: none; }
+.avatar-gif--light { display: none; }
+:root[data-theme="light"] .avatar-gif--light { display: block; }
+:root[data-theme="light"] .avatar-gif--dark { display: none; }
+.avatar-gif { object-fit: contain; }
+/* V83b: About figure ektu boro (image-er transparent margin thakay chhoto dekhachhilo) */
+@media (min-width: 901px) {
+  .about-avatar .avatar-gif { width: 340px; height: 340px; margin-bottom: 0; }
+}
+
+/* V84: light recolour baad; ekta-i figure dui mood-e */
+.avatar-gif--light { display: none !important; }
+
+/* ===========================
+   V85 - About GIF: original image, rounded box + shadow, dui mood-e
+   =========================== */
+.avatar-gif.avatar-box {
+  border-radius: 28px;
+  box-shadow: 0 22px 50px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(138, 155, 255, 0.22);
+  filter: none;
+}
+:root[data-theme="light"] .avatar-gif.avatar-box {
+  box-shadow: 0 22px 50px -12px rgba(28, 47, 134, 0.35), 0 0 0 1px rgba(28, 47, 134, 0.18);
+}
+
+/* ===========================
+   V86 - About developer: transparent webp, box nai; piche soft indigo glow + drop-shadow (dui mood-e ek-i color)
+   =========================== */
+.avatar-stage { position: relative; isolation: isolate; }
+.avatar-stage::before {
+  content: "";
+  position: absolute;
+  inset: 6% 4%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(138, 155, 255, 0.34), rgba(138, 155, 255, 0.1) 60%, transparent 100%);
+  filter: blur(16px);
+  z-index: -1;
+  pointer-events: none;
+}
+.avatar-gif.avatar-box {
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 14px 26px rgba(90, 108, 255, 0.4));
+}
+:root[data-theme="light"] .avatar-gif.avatar-box {
+  box-shadow: none;
+  filter: drop-shadow(0 14px 26px rgba(90, 108, 255, 0.4));
+}
