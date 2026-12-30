@@ -1,17 +1,44 @@
-# Alif Portfolio (React + Vite)
+# MY Portfolio (React + Vite)
+
+![Portfolio preview](src/assets/avatar-developer.webp)
+
+A personal portfolio website built with React and Vite. It showcases my education, skills, projects, experience, design work, and achievements, with smooth scrolling, animated backgrounds, and a light and dark theme.
+
+## Features
+
+- Responsive layout for desktop and mobile
+- Light and dark theme
+- Smooth scrolling with Lenis
+- Interactive 3D particle background with three.js
+- Animated hero section with Framer Motion
+- 3D tilt effect on cards
+- Swipeable project and skill carousels
+
+## Tech Stack
+
+- React 18
+- Vite 5
+- Framer Motion
+- Lenis
+- three.js
+
+
+## Deployment
+
+The site deploys to GitHub Pages automatically on every push to `main`, using GitHub Actions.
+
+Live site: https://alif44-mt.github.io/Portfolio-AMT/
+
+## Contact
+
+- GitHub: https://github.com/Alif44-MT
+- LinkedIn: https://www.linkedin.com/in/alif-mahmud-talha-40278a2bb/
 
 ## Run
+
+```bash
 npm install
-npm run dev        → http://localhost:5173
+npm run dev
+```
 
-## Edit content
-Shob text, project, certificate, skill gulo `src/data.js` e ache.
-Style `src/index.css` + `src/custom.css` e ache.
-
-## Animation
-- Hero intro (page refresh e fade-in) : `src/components/Hero.jsx` (framer-motion)
-- Card 3D tilt hover : `src/components/TiltCard.jsx` (jei card e tilt lagbe, `<TiltCard className="..." max={10}>` diye wrap koro)
-
-## Deploy (GitHub Pages)
-npm run deploy
-Tarpor GitHub repo > Settings > Pages > Source: gh-pages branch.
+Open http://localhost:5173
