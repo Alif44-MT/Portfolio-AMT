@@ -221,7 +221,7 @@ export const gmailComposeUrl = (subject = "", body = "") =>
 
 // ---- Hero intro ----
 export const heroIntro =
-  "I build clean, responsive web experiences with a focus on frontend development and user-friendly UI/UX design.";
+  "I build modern, responsive, and user-friendly web applications, combining frontend development with backend technologies to create complete web solutions.";
 
 
 // ---- Section visibility ----
